@@ -16,12 +16,12 @@ Tone: precise, quiet, a little technical. Plain sentences. No exclamation marks,
 
 | Piece | Spec |
 |---|---|
-| Mark | One 2.6 px round-capped stroke on a 32 px grid. Two bars joined by a half-circle turn, ending in a hollow node at the top right and one at the bottom left. Path: `M20.8 8H10a3.25 3.25 0 0 0 0 6.5h10a3.25 3.25 0 0 1 0 6.5h-5.6`, nodes `r=2.2` at `(23,8)` and `(12.2,21)`. |
+| Mark | One continuous 1.7 px round-capped line on a 32 px grid, drawn from the brand sheet. It leaves a hollow node at the top right, runs left and makes a U-turn, runs right across the full width and makes a second U-turn, turns down into a stem, hooks round the bottom and ends in a second hollow node. Path: `M18.38 5.08H8.2A2.75 2.75 0 0 0 8.2 10.59H24A2.51 2.51 0 0 1 24 15.61H15.61A2.66 2.66 0 0 0 12.95 18.27V25.87A2.89 2.89 0 0 0 18.72 25.87V24.43`. Nodes `r=1.9` at `(20.28, 5.08)` and `(18.72, 22.53)`. Single source: `LOGO_PATH` and `LOGO_NODES` in `primitives.tsx`; the favicon and `public/brand/*.svg` copy the same numbers. |
 | Wordmark | `trace`, lower case, Inter 650, tracking -0.035em. Never capitalised, never "Trace" in the UI. |
 | Lockup | Mark then wordmark, gap 9 px, mark 26 px high in the app header. |
 | App icon / favicon | Mark in `#3b82f6` on a `#0b1220` tile, corner radius 25% (`public/favicon.svg`). |
 | Colour | Mark follows `--accent`. Single-colour use: ink on light, white on navy. |
-| Clear space | At least the height of one node ring (about 7 px at header size) on every side. |
+| Clear space | At least the height of one node ring (about 3 px at header size) on every side. |
 | Minimum size | Mark 16 px, lockup 24 px high. |
 | Files | `public/brand/trace-mark.svg` (inherits `currentColor`), `public/brand/trace-lockup.svg`, `public/favicon.svg`. |
 | Do not | Recolour outside the palette, stretch, add glows or shadows, outline the wordmark, put the mark on a busy photo. |
@@ -127,6 +127,8 @@ Pages: Openings (feed), Companies (careers pages), Tailor (paste a posting), Pro
 | `--ease` | `cubic-bezier(.32,.72,0,1)` | Sheets, view changes, thumbs. Fast start, soft landing. |
 | `--spring` | `cubic-bezier(.34,1.45,.5,1)` | Small overshoots: star toggle, chips. |
 | Press | scale 0.96, 180 ms | Buttons and rows. |
+| Intro | 2500 ms, once per tab session | Point, line drawn through the path, wordmark, tagline, fade out. Skippable with Esc or a tap. Reduced motion shows the finished lockup for 0.7 s. `TraceIntro.tsx`. |
+| Loader | 1.1 s loop | The mark draws itself. Used while Openings loads. |
 | View change | 300 to 460 ms | Page cross-fade through the View Transitions API. |
 | Sheet | 420 to 550 ms | Open and close. |
 

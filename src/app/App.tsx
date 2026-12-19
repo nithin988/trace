@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TraceIntro, shouldPlayIntro } from "@/ui/brand/TraceIntro";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Nav } from "./Nav";
 import { SettingsSheet } from "./SettingsSheet";
@@ -12,6 +13,8 @@ import { ProfilePage } from "@/ui/pages/ProfilePage";
 
 export function App() {
   const [settings, setSettings] = useState(false);
+  // Once per tab session. The app below mounts and loads data immediately; the intro only covers it.
+  const [intro, setIntro] = useState(shouldPlayIntro);
   return (
     <HashRouter>
       <Nav onSettings={() => setSettings(true)} />
@@ -28,6 +31,7 @@ export function App() {
       </main>
       {settings && <SettingsSheet onDismiss={() => setSettings(false)} />}
       <ToastHost />
+      {intro && <TraceIntro onComplete={() => setIntro(false)} />}
     </HashRouter>
   );
 }

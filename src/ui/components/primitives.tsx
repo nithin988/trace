@@ -23,13 +23,20 @@ export function LargeTitle({ title, children }: { title: string; children?: Reac
 export const haptic = (ms = 8) => { try { navigator.vibrate?.(ms); } catch { /* unsupported */ } };
 export const prefersReducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Trace mark: one line that turns back on itself, with a node at each end. */
-export function Logo({ size = 26 }: { size?: number }) {
+/**
+ * Trace mark. One line leaves a node, turns back on itself twice, drops down a stem and hooks round
+ * into a second node. Geometry is shared with public/favicon.svg and public/brand/*.svg.
+ * The tr-* classes let the intro and loader draw it without a second copy of the shape.
+ */
+export const LOGO_PATH = "M18.38 5.08H8.2A2.75 2.75 0 0 0 8.2 10.59H24A2.51 2.51 0 0 1 24 15.61H15.61A2.66 2.66 0 0 0 12.95 18.27V25.87A2.89 2.89 0 0 0 18.72 25.87V24.43";
+export const LOGO_NODES = [[20.28, 5.08], [18.72, 22.53]] as const;
+
+export function Logo({ size = 26, className }: { size?: number; className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" fill="none" stroke="var(--accent)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20.8 8H10a3.25 3.25 0 0 0 0 6.5h10a3.25 3.25 0 0 1 0 6.5h-5.6" />
-      <circle cx="23" cy="8" r="2.2" />
-      <circle cx="12.2" cy="21" r="2.2" />
+    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" className={className} fill="none" stroke="var(--accent)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path className="tr-path" pathLength={1} d={LOGO_PATH} />
+      <circle className="tr-n1" cx={LOGO_NODES[0][0]} cy={LOGO_NODES[0][1]} r="1.9" />
+      <circle className="tr-n2" cx={LOGO_NODES[1][0]} cy={LOGO_NODES[1][1]} r="1.9" />
     </svg>
   );
 }

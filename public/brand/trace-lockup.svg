@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 32" fill="none" role="img" aria-label="trace">
-  <g color="#2563eb">
-    <path d="M20.8 8H10a3.25 3.25 0 0 0 0 6.5h10a3.25 3.25 0 0 1 0 6.5h-5.6"
-          stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="23" cy="8" r="2.2" stroke="currentColor" stroke-width="2.6"/>
-    <circle cx="12.2" cy="21" r="2.2" stroke="currentColor" stroke-width="2.6"/>
-  </g>
-  <text x="41" y="23.2" fill="#0b1220" font-family="Inter, ui-sans-serif, system-ui, sans-serif"
-        font-size="22" font-weight="650" letter-spacing="-0.77">trace</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 32" fill="none" role="img" aria-label="trace"><g color="#2563eb" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.38 5.08H8.2A2.75 2.75 0 0 0 8.2 10.59H24A2.51 2.51 0 0 1 24 15.61H15.61A2.66 2.66 0 0 0 12.95 18.27V25.87A2.89 2.89 0 0 0 18.72 25.87V24.43"/><circle cx="20.28" cy="5.08" r="1.9"/><circle cx="18.72" cy="22.53" r="1.9"/></g><text x="36" y="23.2" fill="#0b1220" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="650" letter-spacing="-0.77">trace</text></svg>

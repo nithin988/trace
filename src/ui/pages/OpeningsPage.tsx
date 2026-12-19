@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { TraceLoader } from "@/ui/brand/TraceIntro";
 import { Outlet, useNavigate } from "react-router-dom";
 import type { Job } from "@/domain/schemas";
 import { useJobs } from "@/ui/hooks/useJobs";
@@ -86,7 +87,7 @@ export function OpeningsPage() {
       </div>
 
       {error ? <Empty>{error}</Empty>
-        : loading && !feed ? <div className="group"><div className="item"><span className="shimmer" style={{ width: 44, height: 44, borderRadius: 12 }} /><div><div className="shimmer" style={{ width: "60%" }} /></div></div></div>
+        : loading && !feed ? <TraceLoader label="Loading openings" />
         : list.length === 0 ? <Empty>{tab === "applied" ? "Nothing marked applied yet." : tab === "new" ? "No new postings today." : jobs.length ? "No roles match." : "No open matches right now. Try the Companies tab."}</Empty>
         : <>{group("Other companies", list.filter((j) => j.company !== "Amazon"))}{group("Amazon", list.filter((j) => j.company === "Amazon"))}</>}
 
