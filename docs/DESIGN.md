@@ -138,6 +138,7 @@ Lines of prose stay under 58 characters wide (`max-width:58ch` on intros).
 Pages
 - Openings: a quiet stat line, then one bordered list with hairline rows grouped by company. No card per job.
 - Companies: a compact directory, one row per company with its status, a star and a muted Careers button.
+- Tailor, below the ATS check: "Where each line comes from". Bullets grouped by role, each with a chip (green: your words or reworded; amber: loosely based; red: no close source) and a collapsible quote of the matched line.
 - Tailor: form on the left, the resume as a document on the right (white page on a neutral workspace). An empty dashed page marks where it will appear.
 - Profile: one 760 px settings column. Sections are panels; entries inside them are separated by hairlines, never nested cards. All single-line inputs are 42 px tall.
 

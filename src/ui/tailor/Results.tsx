@@ -1,7 +1,8 @@
 import { Check, TriangleAlert } from "lucide-react";
 import { atsReport } from "@/domain/ats";
 import { useEffect, useRef, useState } from "react";
-import type { TailorResult } from "@/domain/schemas";
+import type { Profile, TailorResult } from "@/domain/schemas";
+import { STATUS_LABEL, traceResume } from "@/domain/trace";
 import { prefersReducedMotion } from "@/ui/components/primitives";
 
 const R = 2 * Math.PI * 32;
@@ -48,6 +49,50 @@ export function Insights({ result }: { result: TailorResult }) {
       {r.prep.length > 0 && <><div className="lbl">Study before the interview</div><Bullets items={r.prep} /></>}
       {r.talkingPoints.length > 0 && <><div className="lbl">Talking points</div><Bullets items={r.talkingPoints} /></>}
       {a.must_have.length > 0 && <><div className="lbl">What the posting requires</div><Bullets items={a.must_have.slice(0, 8)} /></>}
+    </section>
+  );
+}
+
+/** Every bullet on the resume, linked to the line of yours it came from. Computed in code, not by the model. */
+export function Sources({ result, profile }: { result: TailorResult; profile: Profile }) {
+  const items = traceResume(result.resume, profile);
+  if (items.length === 0) return null;
+  const count = (st: string) => items.filter((i) => i.status === st).length;
+  const none = count("none");
+  const groups: { heading: string; section: string; rows: typeof items }[] = [];
+  for (const it of items) {
+    const g = groups[groups.length - 1];
+    if (g && g.heading === it.heading && g.section === it.section) g.rows.push(it); else groups.push({ heading: it.heading, section: it.section, rows: [it] });
+  }
+  return (
+    <section className="panel">
+      <h2>Where each line comes from</h2>
+      <p className="sub">
+        {count("same") + count("reworded")} of {items.length} lines trace to something you wrote
+        {none > 0 ? `; ${none} ${none === 1 ? "has" : "have"} no close source, so check ${none === 1 ? "it" : "them"} before you send.` : "."}
+        {" "}Matched against your profile as it is now.
+      </p>
+      {groups.map((g, gi) => (
+        <div key={gi} className="srcgroup">
+          <div className="lbl">{g.section === "Achievements" ? "Achievements" : `${g.section}: ${g.heading}`}</div>
+          <ul className="src">
+            {g.rows.map((r, i) => (
+              <li key={i} className={r.status}>
+                <p>{r.text}</p>
+                {r.source ? (
+                  <details>
+                    <summary><span className={`chip ${r.status}`}>{STATUS_LABEL[r.status]}</span> {r.source.label}</summary>
+                    <blockquote>{r.source.text}</blockquote>
+                    {r.newNumbers.length > 0 && <div className="warnline"><TriangleAlert size={13} strokeWidth={2} aria-hidden="true" /> Not in that source: {r.newNumbers.join(", ")}</div>}
+                  </details>
+                ) : (
+                  <div className="nosrc"><span className="chip none">{STATUS_LABEL.none}</span> Nothing in your profile says this. Remove it, or add the work to your profile first.</div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }

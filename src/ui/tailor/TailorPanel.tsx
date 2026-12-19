@@ -12,7 +12,7 @@ import { toast } from "@/ui/components/Toast";
 import { haptic } from "@/ui/components/primitives";
 import { Paper } from "./Paper";
 import type { FitInfo, PaperHandle } from "./Paper";
-import { Insights, Progress, ScoreRing } from "./Results";
+import { Insights, Progress, ScoreRing, Sources } from "./Results";
 import type { RunStep } from "./Results";
 
 export interface TailorDefaults { company: string; role: string; url: string }
@@ -142,6 +142,7 @@ export function TailorPanel({ resultKey, defaults, autoRun, external, onKey }: P
           <div className="paperbox"><Paper ref={paper} resume={result.resume} editable={editing} onFit={onFit} /></div>
           {fit && <span className={`pill ${fit.ok ? "new" : "bad"}`} style={{ justifySelf: "start" }}>{fit.ok ? `One page · ${fit.fontSize}pt` : "Over one page: trim a bullet"}</span>}
           <Insights result={result} />
+          <Sources result={result} profile={profile} />
         </div>
       )}
       {external && !result && !step && <div className="ghost" aria-hidden="true"><span>Your tailored resume appears here</span></div>}
