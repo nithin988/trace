@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
-import type { ReactNode } from "react";
+import { Briefcase, Building2, Contrast, FileText, User } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useThumb } from "@/ui/components/Segmented";
 import { Logo } from "@/ui/components/primitives";
 import { apiKeys, settingsStore } from "@/state/stores";
 import { useStore } from "@/state/createStore";
 
-export const TABS: { to: string; label: string; icon: ReactNode }[] = [
-  { to: "/openings", label: "Openings", icon: <><rect x="3" y="7" width="18" height="13" rx="3" /><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 12.5h18" /></> },
-  { to: "/companies", label: "Companies", icon: <><path d="M4 21V5a1 1 0 011-1h8a1 1 0 011 1v16M14 10h5a1 1 0 011 1v10M2 21h20" /><path d="M8 8h2M8 12h2M8 16h2" /></> },
-  { to: "/tailor", label: "Tailor", icon: <><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></> },
-  { to: "/profile", label: "Profile", icon: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></> },
+export const TABS: { to: string; label: string; icon: LucideIcon }[] = [
+  { to: "/openings", label: "Openings", icon: Briefcase },
+  { to: "/companies", label: "Companies", icon: Building2 },
+  { to: "/tailor", label: "Tailor", icon: FileText },
+  { to: "/profile", label: "Profile", icon: User },
 ];
 const order = (p: string) => TABS.findIndex((t) => p.startsWith(t.to));
 
@@ -45,7 +46,7 @@ export function Nav({ onSettings, onAppearance }: { onSettings: () => void; onAp
   const links = (cls: string) => TABS.map((t) => (
     <NavLink key={t.to} to={t.to} viewTransition aria-label={t.label} className={cls} onClick={() => markDirection(pathname, t.to)}
       aria-current={pathname.startsWith(t.to) ? "page" : undefined}>
-      {cls === "tab" ? <><svg viewBox="0 0 24 24" aria-hidden="true">{t.icon}</svg>{t.label}</> : t.label}
+      {cls === "tab" ? <><t.icon size={23} strokeWidth={1.7} aria-hidden="true" />{t.label}</> : t.label}
     </NavLink>
   ));
 
@@ -58,7 +59,7 @@ export function Nav({ onSettings, onAppearance }: { onSettings: () => void; onAp
           <span className={`nav-title${titleOn ? " on" : ""}`} aria-hidden="true">{title}</span>
           <span className="navend">
             <button className="iconbtn" type="button" aria-label="Appearance" title="Appearance" onClick={onAppearance}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor" stroke="none" /></svg>
+              <Contrast size={18} strokeWidth={1.7} aria-hidden="true" />
             </button>
           <button className="keybtn" type="button" onClick={onSettings}><span className={`dot${hasKey ? " ok" : ""}`} />{hasKey ? "Gemini on" : "Add Gemini key"}</button>
           </span>

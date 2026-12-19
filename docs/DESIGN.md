@@ -206,7 +206,7 @@ Known gaps
 - Disabled text is below 4.5:1 by design (disabled controls are exempt) but is faint in light mode.
 - Sheets do not yet trap focus or return it to the opener on close.
 - Primary buttons are about 40 px tall. Small buttons, the star toggle and the sheet close button are below the 44 px touch guideline.
-- Icons are the project's own inline SVGs with a 1.8 px stroke, not an icon library.
+- Icons are Lucide (`lucide-react`, imported one by one so only the used ones ship), drawn at a 1.7 px stroke to match the mark. Sizes: 23 px tab bar, 18 px top bar and row chevrons, 13-16 px inline. They inherit `currentColor`. A starred company fills its star.
 
 ## 11. Assets
 

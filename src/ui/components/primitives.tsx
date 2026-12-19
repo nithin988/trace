@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
 
 export const hue = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 
@@ -6,9 +7,7 @@ export function Monogram({ name }: { name: string }) {
   return <span className="mono" style={{ "--h": hue(name) } as CSSProperties} aria-hidden="true">{(name.trim()[0] ?? "?").toUpperCase()}</span>;
 }
 
-export const Chevron = () => (
-  <svg className="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" /></svg>
-);
+export const Chevron = () => <ChevronRight className="chev" size={18} strokeWidth={1.7} aria-hidden="true" />;
 
 export function Pill({ tone, children }: { tone?: "new" | "warn" | "bad"; children: ReactNode }) {
   return <span className={`pill${tone ? " " + tone : ""}`}>{children}</span>;

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
+import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { prefersReducedMotion } from "./primitives";
@@ -81,7 +82,7 @@ export function Sheet({ title, onDismiss, small, children }: SheetProps) {
         <div className="hd" ref={hd}>
           <i className="grab" />
           <h2>{title}</h2>
-          <button type="button" className="close" aria-label="Close" onClick={dismiss}>&times;</button>
+          <button type="button" className="close" aria-label="Close" onClick={dismiss}><X size={16} strokeWidth={1.7} aria-hidden="true" /></button>
         </div>
         <div className="bd" ref={bd}>{children}</div>
       </section>

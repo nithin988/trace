@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { ExternalLink } from "lucide-react";
 import { useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { Sheet } from "@/ui/components/Sheet";
 import { Monogram } from "@/ui/components/primitives";
@@ -33,7 +34,7 @@ export function JobSheet() {
     <Sheet title={job.company} onDismiss={close}>
       <div className="jobhead"><Monogram name={job.company} /><div><div className="t">{job.title}</div><div className="m">{job.location}{job.first_seen ? ` · seen ${job.first_seen}` : ""}</div></div></div>
       <div className="actions">
-        <a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer">Apply ↗</a>
+        <a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer">Apply <ExternalLink size={14} strokeWidth={1.7} aria-hidden="true" /></a>
         <button className="btn" onClick={toggleApplied}>{done ? `Applied ${done} · Undo` : "Mark applied"}</button>
       </div>
       <TailorPanel resultKey={job.id} autoRun defaults={{ company: job.company, role: job.title, url: job.url, jd: job.description }} />
