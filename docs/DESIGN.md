@@ -30,40 +30,59 @@ Tone: precise, quiet, a little technical. Plain sentences. No exclamation marks,
 
 ## 3. Colour
 
-All colour goes through tokens. No hex values inside components.
+Quiet premium: soft neutral surfaces, deep ink type, cobalt as the only accent. Light and dark both follow the system setting.
 
 ### Brand palette
 
 | Name | Hex | Use |
 |---|---|---|
-| Navy | `#0b1220` | Dark background, light-mode ink |
-| Graphite | `#1f2937` | Secondary dark surfaces, borders on navy |
-| Mist | `#f2f4f7` | Light background |
+| Midnight | `#0b1220` | Dark background, light-mode ink |
+| Graphite | `#1f2937` | Secondary dark surfaces |
 | Cobalt | `#2563eb` | The one accent in light mode |
-| Violet (alt) | `#7c3aed` | Background wash only, never on controls |
+| Soft blue | `#4f83f5` | Accent in dark mode |
+| Mist | `#f2f4f7` | Light background |
 
-### Tokens
+### Tokens (`:root` in `app.css`)
 
 | Token | Light | Dark |
 |---|---|---|
 | `--bg` | `#f2f4f7` | `#0b1220` |
-| `--card` | `#ffffff` | `#131c2f` |
-| `--ink` | `#0b1220` | `#eef2f8` |
-| `--muted` | `#59627a` | `#98a3ba` |
-| `--accent` | `#2563eb` | `#4f83f5` |
+| `--surface` (`--card`) | `#ffffff` | `#131c2f` |
+| `--surface-secondary` | `#f7f8fa` | `#19243a` |
+| `--surface-input` (`--fill`) | `#f1f3f6` | `#1b263b` |
+| `--surface-hover` (`--fill2`) | `#e9eef7` | `#202e48` |
+| `--line` | `#e5e8ef` | `#27344a` |
+| `--ink` (headings) | `#0b1220` | `#eef2f8` |
+| `--text-secondary` (body) | `#344054` | `#d0d7e4` |
+| `--muted` | `#606a7e` | `#98a3ba` |
+| `--disabled` | `#98a2b3` | `#64718a` |
+| `--accent` / `--accent-hover` | `#2563eb` / `#1d4ed8` | `#4f83f5` / `#7aa2ff` |
+| `--link` | `#2563eb` | `#7aa2ff` |
 | `--on-accent` | `#ffffff` | `#06102a` |
-| `--line` | `rgba(11,18,32,.12)` | `rgba(160,185,235,.14)` |
-| `--fill` / `--fill2` | accent at 7% / 14% | `rgba(120,150,230,.10)` / `.18` |
-| `--green` | `#17895a` | `#52c892` |
-| `--amber` | `#a96a08` | `#e8b35c` |
-| `--red` | `#c3342a` | `#f08a80` |
+
+Status colours carry meaning and are never decoration. Each has a solid tinted background.
+
+| Status | Text light / dark | Background light / dark | Meaning |
+|---|---|---|---|
+| Success | `#157a54` / `#52c892` | `#eaf6ef` / `#163629` | Requirement matched, check passed |
+| Warning | `#986008` / `#e8b35c` | `#fff5e5` / `#382b19` | Needs attention |
+| Error | `#c3342a` / `#f08078` | `#fceeed` / `#3b2226` | Failed, or a gap |
+| Info | `#2563eb` / `#7aa2ff` | `#edf3ff` / `#1a2b4b` | Informational |
+
+Two values differ from the first proposal so they pass 4.5:1: success text `#157a54` (was `#16845b`, 4.2:1 on its tint) and muted `#606a7e` (was `#667085`, 4.3:1 on hover surfaces).
+
+### Backgrounds and depth
+
+- The workspace background is flat: `--bg`, no gradient. The only gradient in the product is a faint blue glow behind the first-open intro.
+- Hierarchy comes from surface steps and 1 px borders, not shadows. Cards, groups, panels and inputs carry a `--line` border. Shadows remain only on floating chrome (tab bar, sheets, toasts) and the resume paper.
+- Company monograms are neutral (`--surface-input`, ink initial), never coloured per company.
+- Violet is not used anywhere in the interface.
+- Dark mode is built from navy surfaces, not a light layout with black fills.
 
 Rules
-- Cobalt is the only accent. Use it for the primary button, focus ring, active tab, links and the logo. Nothing else is blue.
-- Green, amber and red mean status only: matched, check this, failed. Each has a tinted `-bg` token for pills and rows.
-- The page background carries a faint blue and violet wash (`--wash`), fixed to the viewport. It is the only gradient in the product.
-- The dark accent is lighter than cobalt on purpose: `#2563eb` on navy is 3.6:1, too low for text; `#4f83f5` is 5.3:1.
-- Dark mode follows the system setting. There is no manual toggle.
+- Cobalt is the only accent: primary button, focus ring, active filter, link, logo. Nothing else is blue.
+- Body copy is graphite, headings are ink, secondary text is muted. Do not use ink for everything.
+- Numbers (counts, scores, dates) use tabular figures so they line up.
 
 ## 4. Type
 
@@ -93,7 +112,7 @@ Lines of prose stay under 58 characters wide (`max-width:58ch` on intros).
 - Page: content column max 1040 px, 20 px side padding, top offset below a 52 px bar, 80 px bottom room for the tab bar.
 - Base unit 4 px. Common steps: 6, 8, 10, 12, 14, 18, 20, 24.
 - Radius: 8 px segmented thumb, 10 px small button, 12 px buttons and fields, 16 px tab thumb, 18 px cards and panels, 22 px floating tab bar, 999 px pills.
-- Elevation is almost flat. Cards are filled surfaces, separated by `--line` hairlines (0.5 px). Shadows appear only on the floating tab bar and the sheet.
+- Elevation is almost flat. Surfaces are separated by 1 px `--line` borders; row separators are 0.5 px hairlines. Shadows appear only on floating chrome and the resume paper.
 - Safe areas: the tab bar and sheets respect `env(safe-area-inset-bottom)`.
 
 ## 6. Layout
@@ -153,12 +172,12 @@ Measured contrast (WCAG ratio)
 | Pair | Light | Dark |
 |---|---|---|
 | Ink on background | 17.0 | 16.7 |
-| Muted on background | 5.5 | 7.4 |
-| Muted on card | 6.1 | 6.7 |
-| Accent as text or link on background | 4.7 | 5.3 |
+| Body on card | 10.5 | 11.8 |
+| Muted on background / on input | 4.9 / 4.9 | 7.4 / 6.0 |
+| Accent or link as text on background | 4.7 | 5.3 (card: 6.8 for the link colour) |
 | Button text on accent | 5.2 | 5.3 |
-| Green / amber text on white | 4.4 / 4.4 | n/a |
-| Red text on white | 5.5 | n/a |
+| Success / warning / error / info on their tint | 4.8 / 4.9 / 4.8 / 4.6 | 6.3 / 7.2 / 5.6 / 5.7 |
+| Disabled text on card | 2.6 | 3.5 |
 
 - Status colours are never the only signal; each comes with an icon or a label.
 - Focus ring: 2 px accent, 2 px offset, on interactive elements.
@@ -166,9 +185,10 @@ Measured contrast (WCAG ratio)
 - The key never appears in a URL, and the profile never leaves the browser.
 
 Known gaps
-- Light-mode green and amber status text is 4.4:1, just under 4.5. Darken both a step.
+- Disabled text is below 4.5:1 by design (disabled controls are exempt) but is faint in light mode.
 - Sheets do not yet trap focus or return it to the opener on close.
 - Primary buttons are about 40 px tall. Small buttons, the star toggle and the sheet close button are below the 44 px touch guideline.
+- Icons are the project's own inline SVGs with a 1.8 px stroke, not an icon library.
 
 ## 11. Assets
 
