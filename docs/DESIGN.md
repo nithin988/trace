@@ -23,6 +23,7 @@ Tone: precise, quiet, a little technical. Plain sentences. No exclamation marks,
 | Colour | Mark follows `--accent`. Single-colour use: ink on light, white on navy. |
 | Clear space | At least the height of one node ring (about 7 px at header size) on every side. |
 | Minimum size | Mark 16 px, lockup 24 px high. |
+| Files | `public/brand/trace-mark.svg` (inherits `currentColor`), `public/brand/trace-lockup.svg`, `public/favicon.svg`. |
 | Do not | Recolour outside the palette, stretch, add glows or shadows, outline the wordmark, put the mark on a busy photo. |
 
 ## 3. Colour

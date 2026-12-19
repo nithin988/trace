@@ -1,4 +1,4 @@
-/* Aptly design system: tokens, iOS-style surfaces and motion. */
+/* trace design system: tokens, iOS-style surfaces and motion. */
 :root{
   --bg:#f2f4f7; --card:#ffffff; --ink:#0b1220; --muted:#59627a; --line:rgba(11,18,32,.12); --fill:rgba(37,99,235,.07); --fill2:rgba(37,99,235,.14);
   --wash:radial-gradient(800px 380px at 8% -120px,rgba(37,99,235,.10),transparent 70%),radial-gradient(700px 360px at 100% -80px,rgba(124,58,237,.07),transparent 70%);
