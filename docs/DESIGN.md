@@ -1,14 +1,16 @@
 # trace: design sheet
 
-A browser-native assistant for software engineers. It scans career pages, tailors a resume from real experience and keeps every claim traceable. The interface should feel like a developer tool (calm, exact, fast), not a recruiting site.
+A browser-native assistant for software engineers. It scans career pages, tailors a resume from real experience and keeps your claims honest. The interface should feel like a developer tool (calm, exact, fast), not a recruiting site.
 
 Source of truth for every value below: `src/ui/styles/app.css` (tokens at `:root`) and `src/ui/components/primitives.tsx` (logo). If this sheet and the code disagree, the code wins; fix the sheet.
 
 ## 1. Idea
 
-> Every claim has a source.
+> Find the role. Fit the resume.
 
-The product's one rule is that nothing on a resume is invented. The brand says the same thing: a single line that turns back on itself and ends in a node. A path you can follow from the claim to where it came from.
+Two jobs, one tool: it finds entry-level openings on company career pages, then tailors your resume to each one. The line says both. Underneath is one rule that the interface keeps visible: the tailor only rewrites what is already in your profile, and it flags any number it cannot find there.
+
+The mark is a single line that leaves one node, turns back on itself and ends at another: a path from an opening to an application.
 
 Tone: precise, quiet, a little technical. Plain sentences. No exclamation marks, no hype words.
 
@@ -127,7 +129,7 @@ Pages: Openings (feed), Companies (careers pages), Tailor (paste a posting), Pro
 | `--ease` | `cubic-bezier(.32,.72,0,1)` | Sheets, view changes, thumbs. Fast start, soft landing. |
 | `--spring` | `cubic-bezier(.34,1.45,.5,1)` | Small overshoots: star toggle, chips. |
 | Press | scale 0.96, 180 ms | Buttons and rows. |
-| Intro | 2500 ms, once per tab session | Point, line drawn through the path, wordmark, tagline, fade out. Skippable with Esc or a tap. Reduced motion shows the finished lockup for 0.7 s. `TraceIntro.tsx`. |
+| Intro | 3000 ms, once per tab session | Point, line drawn through the path, wordmark and tagline, then the camera pushes into the mark until it fills the screen and dissolves into the app. Skippable with Esc or a tap. Reduced motion shows the finished lockup for 0.7 s. `TraceIntro.tsx`. |
 | Loader | 1.1 s loop | The mark draws itself. Used while Openings loads. |
 | View change | 300 to 460 ms | Page cross-fade through the View Transitions API. |
 | Sheet | 420 to 550 ms | Open and close. |

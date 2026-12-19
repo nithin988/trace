@@ -1,6 +1,6 @@
 # trace
 
-> Every claim has a source.
+> Find the role. Fit the resume.
 
 Brand files: [`public/brand/`](public/brand) (mark and lockup, SVG). Design sheet: [docs/DESIGN.md](docs/DESIGN.md).
 

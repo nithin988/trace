@@ -218,26 +218,32 @@ footer.foot{margin:44px 0 20px;color:var(--muted);font-size:13px}
 
 /* ---- trace intro and loader ----
    The intro is always on navy, whatever the system theme, so it carries its own palette. Stage times are
-   fractions of a 2500 ms run; --k rescales them when a different duration is passed. */
-.intro{--in-bg:#0b1220;--in-ink:#eef2f8;--in-muted:#98a3ba;--in-acc:#4f83f5;
-  position:fixed;inset:0;z-index:100;background:var(--in-bg);display:grid;place-content:center;justify-items:center;gap:18px;
-  animation:in-out calc(var(--k) * 300ms) linear calc(var(--k) * 2200ms) forwards}
+   written for a 3000 ms run and scale with --k when another duration is passed.
+   0-300 fade from black / 300-700 point / 600-1400 line draws / 1400-2000 wordmark and tagline /
+   2100-3000 push-in: the lockup scales about its mark until the stroke fills the screen, then dissolves. */
+.intro{--in-bg:#0b1220;--in-ink:#eef2f8;--in-muted:#98a3ba;--in-acc:#4f83f5;--mk:96px;
+  position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--in-bg);display:grid;place-content:center;justify-items:center;gap:18px;
+  animation:in-out calc(var(--k) * 450ms) linear calc(var(--k) * 2550ms) forwards}
 .intro::before{content:"";position:absolute;inset:0;background:#000;animation:in-black calc(var(--k) * 300ms) linear forwards}
-.intro-lock{position:relative;display:flex;align-items:center;gap:20px}
-.intro-mark{width:96px;height:96px;overflow:visible;stroke:var(--in-acc);filter:drop-shadow(0 0 7px rgba(79,131,245,.28))}
+.intro-lock{position:relative;display:flex;align-items:center;gap:20px;transform-origin:calc(var(--mk) / 2) 50%;will-change:transform;
+  animation:in-zoom calc(var(--k) * 900ms) cubic-bezier(.55,0,.9,.5) calc(var(--k) * 2100ms) forwards}
+.intro-mark{width:var(--mk);height:var(--mk);overflow:visible;stroke:var(--in-acc);filter:drop-shadow(0 0 7px rgba(79,131,245,.28));
+  animation:in-unglow 1ms linear calc(var(--k) * 2100ms) forwards}
 .intro-mark .tr-path{stroke-dasharray:1 2;stroke-dashoffset:1;animation:in-draw calc(var(--k) * 800ms) cubic-bezier(.32,.72,0,1) calc(var(--k) * 600ms) forwards}
-.intro-mark .tr-n1{opacity:0;transform-box:fill-box;transform-origin:center;animation:in-point calc(var(--k) * 500ms) cubic-bezier(.32,.72,0,1) calc(var(--k) * 300ms) forwards}
+.intro-mark .tr-n1{opacity:0;transform-box:fill-box;transform-origin:center;animation:in-point calc(var(--k) * 400ms) cubic-bezier(.32,.72,0,1) calc(var(--k) * 300ms) forwards}
 .intro-mark .tr-n2{opacity:0;transform-box:fill-box;transform-origin:center;animation:in-node calc(var(--k) * 220ms) cubic-bezier(.32,.72,0,1) calc(var(--k) * 1230ms) forwards}
-.intro-word{font:650 48px/1 var(--disp);letter-spacing:-.035em;color:var(--in-ink);opacity:0;animation:in-word calc(var(--k) * 500ms) cubic-bezier(.32,.72,0,1) calc(var(--k) * 1400ms) forwards}
-.intro-tag{margin:0;font:400 14px/1.4 var(--sans);color:var(--in-muted);opacity:0;animation:in-fade calc(var(--k) * 300ms) linear calc(var(--k) * 1900ms) forwards}
+.intro-word{font:650 48px/1 var(--disp);letter-spacing:-.035em;color:var(--in-ink);opacity:0;animation:in-word calc(var(--k) * 3000ms) linear forwards}
+.intro-tag{margin:0;font:400 14px/1.4 var(--sans);color:var(--in-muted);opacity:0;animation:in-tag calc(var(--k) * 3000ms) linear forwards}
 @keyframes in-black{to{opacity:0}}
 @keyframes in-point{0%{opacity:0;transform:scale(.12)}40%{opacity:1}100%{opacity:1;transform:scale(1)}}
 @keyframes in-draw{to{stroke-dashoffset:0}}
 @keyframes in-node{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
-@keyframes in-word{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
-@keyframes in-fade{to{opacity:1}}
+@keyframes in-word{0%,46.6%{opacity:0;transform:translateX(-8px);animation-timing-function:cubic-bezier(.32,.72,0,1)}60%,70%{opacity:1;transform:none;animation-timing-function:ease-in}78%,100%{opacity:0;transform:none}}
+@keyframes in-tag{0%,56.6%{opacity:0;animation-timing-function:linear}66.6%,70%{opacity:1;animation-timing-function:ease-in}76%,100%{opacity:0}}
+@keyframes in-zoom{from{transform:scale(1)}to{transform:scale(26)}}
+@keyframes in-unglow{to{filter:none}}
 @keyframes in-out{to{opacity:0;visibility:hidden}}
-/* reduced motion: the finished lockup, no drawing, a short fade out */
+/* reduced motion: the finished lockup, no drawing and no zoom, a short fade out */
 .intro.still,.intro.still::before,.intro.still *{animation:none!important}
 .intro.still::before{opacity:0}
 .intro.still .tr-path{stroke-dashoffset:0}.intro.still .tr-n1,.intro.still .tr-n2,.intro.still .intro-word,.intro.still .intro-tag{opacity:1}
@@ -249,5 +255,5 @@ footer.foot{margin:44px 0 20px;color:var(--muted);font-size:13px}
 @keyframes ld-draw{0%{stroke-dashoffset:1}50%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
 @keyframes ld-node{0%,44%{opacity:0}54%,80%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.load-mark .tr-path{animation:none;stroke-dashoffset:0}.load-mark .tr-n2{animation:none;opacity:1}}
-@media(max-width:480px){.intro-mark{width:72px;height:72px}.intro-word{font-size:38px}}
+@media(max-width:480px){.intro{--mk:72px}.intro-word{font-size:38px}}
 html:has(.intro){overflow:hidden}

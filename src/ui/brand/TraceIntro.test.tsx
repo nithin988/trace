@@ -17,7 +17,7 @@ describe("TraceIntro", () => {
   it("completes once, after the full duration", () => {
     const done = vi.fn();
     render(<TraceIntro onComplete={done} reducedMotion={false} />);
-    act(() => { vi.advanceTimersByTime(2400); });
+    act(() => { vi.advanceTimersByTime(2900); });
     expect(done).not.toHaveBeenCalled();
     act(() => { vi.advanceTimersByTime(150); });
     expect(done).toHaveBeenCalledTimes(1);
@@ -25,9 +25,9 @@ describe("TraceIntro", () => {
 
   it("scales its stages with a custom duration", () => {
     const done = vi.fn();
-    const { getByTestId } = render(<TraceIntro onComplete={done} duration={1000} reducedMotion={false} />);
-    expect((getByTestId("trace-intro") as HTMLElement).style.getPropertyValue("--k")).toBe("0.4");
-    act(() => { vi.advanceTimersByTime(1000); });
+    const { getByTestId } = render(<TraceIntro onComplete={done} duration={1500} reducedMotion={false} />);
+    expect((getByTestId("trace-intro") as HTMLElement).style.getPropertyValue("--k")).toBe("0.5");
+    act(() => { vi.advanceTimersByTime(1500); });
     expect(done).toHaveBeenCalledTimes(1);
   });
 
@@ -55,7 +55,7 @@ describe("TraceIntro", () => {
     expect(root.getAttribute("aria-hidden")).toBe("true");
     expect(root.querySelector(".tr-path")!.getAttribute("d")).toBe(LOGO_PATH);
     expect(root.textContent).toContain("trace");
-    expect(root.textContent).toContain("Every claim has a source.");
+    expect(root.textContent).toContain("Find the role. Fit the resume.");
   });
 });
 
