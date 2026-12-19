@@ -23,14 +23,13 @@ export function LargeTitle({ title, children }: { title: string; children?: Reac
 export const haptic = (ms = 8) => { try { navigator.vibrate?.(ms); } catch { /* unsupported */ } };
 export const prefersReducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Aptly mark: two lines of text and one accent bar being fitted in. */
+/** Trace mark: one line that turns back on itself, with a node at each end. */
 export function Logo({ size = 26 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="var(--ink)" />
-      <rect x="8" y="8" width="16" height="3" rx="1.5" fill="var(--bg)" />
-      <rect x="8" y="14" width="16" height="3" rx="1.5" fill="var(--bg)" />
-      <rect x="8" y="21" width="9" height="4" rx="1.5" fill="var(--accent)" />
+    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" fill="none" stroke="var(--accent)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20.8 8H10a3.25 3.25 0 0 0 0 6.5h10a3.25 3.25 0 0 1 0 6.5h-5.6" />
+      <circle cx="23" cy="8" r="2.2" />
+      <circle cx="12.2" cy="21" r="2.2" />
     </svg>
   );
 }

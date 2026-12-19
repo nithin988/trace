@@ -1,8 +1,10 @@
-# Aptly
+# trace
 
 A job-search workspace: a daily radar of entry-level SDE openings, a directory of top India tech careers pages, and an AI resume tailor that turns one master profile into a one-page, ATS-friendly PDF for any posting.
 
 React 19 · TypeScript (strict) · Vite · Zod · Vitest · GitHub Actions → GitHub Pages. No backend.
+
+Design sheet: [docs/DESIGN.md](docs/DESIGN.md).
 
 ## What it does
 
