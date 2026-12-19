@@ -33,7 +33,7 @@ export const LOGO_NODES = [[20.28, 5.08], [18.72, 22.53]] as const;
 
 export function Logo({ size = 26, className }: { size?: number; className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" className={className} fill="none" stroke="var(--accent)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" className={className} fill="none" stroke="var(--brand-mark)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <path className="tr-path" pathLength={1} d={LOGO_PATH} />
       <circle className="tr-n1" cx={LOGO_NODES[0][0]} cy={LOGO_NODES[0][1]} r="1.9" />
       <circle className="tr-n2" cx={LOGO_NODES[1][0]} cy={LOGO_NODES[1][1]} r="1.9" />

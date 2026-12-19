@@ -69,12 +69,12 @@ export function ProfilePage() {
         <input ref={file} type="file" accept=".json" hidden onChange={restore} />
       </div>
 
-      <div className="stack">
+      <div className="stack settings">
         <Section title="Master notes" sub="Everything about you in one place. Paste your full resume, project write-ups, certifications, what you built with Claude, real numbers. The tailor picks what fits each opening. Use Import from text above to also fill the sections below from it.">
           <div className="actions" style={{ margin: "0 0 10px" }}><button className="btn sm" onClick={() => notesFile.current?.click()}>Upload a .txt or .md file</button><input ref={notesFile} type="file" accept=".txt,.md,text/plain,text/markdown" hidden onChange={loadNotes} /></div>
           <textarea className="field" rows={10} aria-label="Master notes" placeholder="Paste anything true about your work here." value={P.facts} onChange={(e) => update((p) => { p.facts = e.target.value; })} />
         </Section>
-        <Section title="Contact and summary" sub="Shown at the top of every resume.">
+        <Section title="Contact" sub="Shown at the top of every resume.">
           <div className="row3">
             <Text label="Full name" value={P.contact.name} onChange={(v) => update((p) => { p.contact.name = v; })} />
             <Text label="Email" value={P.contact.email} onChange={(v) => update((p) => { p.contact.email = v; })} />
@@ -86,7 +86,6 @@ export function ProfilePage() {
             <Text label="Portfolio" value={P.contact.portfolio} onChange={(v) => update((p) => { p.contact.portfolio = v; })} />
           </div>
           <div style={{ marginTop: 12 }}><Text label="Location line" value={P.contact.location} placeholder="Hyderabad, India" onChange={(v) => update((p) => { p.contact.location = v; })} /></div>
-          <div style={{ marginTop: 12 }}><label className="f">Default summary <span className="h">Optional. The tailor rewrites it for each job.</span><textarea className="field" rows={3} value={P.summary} onChange={(e) => update((p) => { p.summary = e.target.value; })} /></label></div>
         </Section>
 
         <Section title="Skills" sub="Confirmed skills only. Group them the way they should appear." action={<button className="btn sm" onClick={() => update((p) => { p.skills.push({ label: "", items: "" }); })}>+ Group</button>}>

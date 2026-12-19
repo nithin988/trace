@@ -71,6 +71,18 @@ Status colours carry meaning and are never decoration. Each has a solid tinted b
 
 Two values differ from the first proposal so they pass 4.5:1: success text `#157a54` (was `#16845b`, 4.2:1 on its tint) and muted `#606a7e` (was `#667085`, 4.3:1 on hover surfaces).
 
+### Appearance control
+
+The half-filled circle in the top bar opens Appearance. Three choices, kept in this browser and applied as attributes on `<html>` before first paint:
+
+| Choice | Options | Attribute |
+|---|---|---|
+| Theme | System (default), Light, Dark | `data-theme` |
+| Background | Default (mist / navy), Neutral (paper / graphite), Deep (slate / black) | `data-tone` |
+| Button colour | Cobalt (default), Teal, Vermilion, Graphite | `data-accent` |
+
+The logo stays brand cobalt whatever button colour is chosen (`--brand-mark`). Every accent and tone was checked for 4.5:1 text contrast in both themes.
+
 ### Backgrounds and depth
 
 - The workspace background is flat: `--bg`, no gradient. The only gradient in the product is a faint blue glow behind the first-open intro.
@@ -80,7 +92,7 @@ Two values differ from the first proposal so they pass 4.5:1: success text `#157
 - Dark mode is built from navy surfaces, not a light layout with black fills.
 
 Rules
-- Cobalt is the only accent: primary button, focus ring, active filter, link, logo. Nothing else is blue.
+- One accent at a time (cobalt by default): primary button, focus ring, active filter and link. Nothing else carries the accent colour.
 - Body copy is graphite, headings are ink, secondary text is muted. Do not use ink for everything.
 - Numbers (counts, scores, dates) use tabular figures so they line up.
 
@@ -121,9 +133,15 @@ Lines of prose stay under 58 characters wide (`max-width:58ch` on intros).
 |---|---|
 | 760 px and below | Floating glass tab bar at the bottom (64 px, 4 tabs). Top bar shows the logo, a collapsing page title and the key button. |
 | 761 px and above | Centred segmented tab strip in the top bar; the page title lives in the page. The collapsing title is hidden so it never sits on the tabs. |
-| 900 px and above | Two-column layouts on Tailor and Profile (form beside preview). |
+| 1000 px and above | Tailor is two columns: the form (sticky, 380 px) beside the score, actions and the resume document. Below that it stacks. |
 
-Pages: Openings (feed), Companies (careers pages), Tailor (paste a posting), Profile (master details). Routing is hash-based so it runs on static hosting.
+Pages
+- Openings: a quiet stat line, then one bordered list with hairline rows grouped by company. No card per job.
+- Companies: a compact directory, one row per company with its status, a star and a muted Careers button.
+- Tailor: form on the left, the resume as a document on the right (white page on a neutral workspace). An empty dashed page marks where it will appear.
+- Profile: one 760 px settings column. Sections are panels; entries inside them are separated by hairlines, never nested cards. All single-line inputs are 42 px tall.
+
+ Routing is hash-based so it runs on static hosting.
 
 ## 7. Components
 

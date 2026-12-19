@@ -30,7 +30,7 @@ export function CompaniesPage() {
       {c.custom && <button className="del" aria-label={`Remove ${c.name}`} onClick={() => customCompaniesStore.set((p) => p.filter((x) => x.name !== c.name))}>×</button>}
       <div className="hd"><Monogram name={c.name} /><div><b>{c.name}</b><small>{c.cat}</small></div></div>
       <div className="ft">
-        <span>{trackedNames.has(c.name) ? <Pill tone="new">Radar{open[c.name] ? ` · ${open[c.name]} open` : ""}</Pill> : visits[c.name] ? <Pill>Opened {visits[c.name]}</Pill> : null}</span>
+        <span>{trackedNames.has(c.name) ? <Pill tone="new">Radar{open[c.name] ? <span className="ob"> · {open[c.name]} open</span> : null}</Pill> : visits[c.name] ? <Pill>Opened {visits[c.name]}</Pill> : null}</span>
         <span style={{ display: "flex", gap: 4, alignItems: "center" }}>
           <button className="star" aria-pressed={pins.includes(c.name)} aria-label={`Star ${c.name}`} onClick={() => pinsStore.set((p) => (p.includes(c.name) ? p.filter((x) => x !== c.name) : [...p, c.name]))}>{pins.includes(c.name) ? "★" : "☆"}</button>
           <a className="btn dark sm" href={c.url} target="_blank" rel="noopener noreferrer" onClick={() => visitsStore.set((v) => ({ ...v, [c.name]: today() }))}>Careers ↗</a>

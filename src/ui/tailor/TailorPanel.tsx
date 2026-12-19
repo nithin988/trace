@@ -99,6 +99,8 @@ export function TailorPanel({ resultKey, defaults, autoRun, external, onKey }: P
     <div className="stack">
       {(noProfile || noKey) && <div className="note">{noProfile ? <>Your profile is empty. <Link to="/profile">Fill it in first</Link>, then tailor.</> : "Add your Gemini key (top right) to tailor."}</div>}
 
+      <div className={`split2${external ? " ext" : ""}`}>
+      <div className="col">
       <section className="panel">
         {!result && <><h2>{external ? "Outside opening" : "Tailor for this job"}</h2><p className="sub">{external ? "Paste the description or a link. Gemini works out what they want, then rewrites your real experience to match." : defaults?.jd ? "The posting was read during the daily scan. Your resume is tailored to it automatically." : "This posting had no readable description. Paste it for the best result, or leave it empty and Gemini will try the link."}</p></>}
         <div className="stack" style={{ gap: 12 }}>
@@ -118,7 +120,8 @@ export function TailorPanel({ resultKey, defaults, autoRun, external, onKey }: P
           <button className="btn primary wide" disabled={busy} onClick={() => run(false)}>{result ? "Regenerate" : autoRun && defaults?.jd && !noKey && !noProfile ? "Tailor again" : "Tailor resume"}</button>
         </div>
       </section>
-
+      </div>
+      <div className="col">
       {step && <Progress step={step} usesLink={!jd.trim()} />}
 
       {result && (
@@ -141,6 +144,9 @@ export function TailorPanel({ resultKey, defaults, autoRun, external, onKey }: P
           <Insights result={result} />
         </div>
       )}
+      {external && !result && !step && <div className="ghost" aria-hidden="true"><span>Your tailored resume appears here</span></div>}
+      </div>
+      </div>
     </div>
   );
 }

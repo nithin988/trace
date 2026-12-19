@@ -17,7 +17,7 @@ const order = (p: string) => TABS.findIndex((t) => p.startsWith(t.to));
 /** Tells the CSS which way the page transition should slide. */
 const markDirection = (from: string, to: string) => { document.documentElement.dataset.dir = order(to) < order(from) ? "back" : "fwd"; };
 
-export function Nav({ onSettings }: { onSettings: () => void }) {
+export function Nav({ onSettings, onAppearance }: { onSettings: () => void; onAppearance: () => void }) {
   const { pathname } = useLocation();
   const settings = useStore(settingsStore);
   const hasKey = settings.keys.trim().length > 0 && apiKeys().length > 0;
@@ -56,7 +56,12 @@ export function Nav({ onSettings }: { onSettings: () => void }) {
           <NavLink to="/openings" className="brand" viewTransition><Logo />trace</NavLink>
           <div className="seg navtabs" ref={topRef} role="navigation" aria-label="Pages">{links("")}</div>
           <span className={`nav-title${titleOn ? " on" : ""}`} aria-hidden="true">{title}</span>
+          <span className="navend">
+            <button className="iconbtn" type="button" aria-label="Appearance" title="Appearance" onClick={onAppearance}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor" stroke="none" /></svg>
+            </button>
           <button className="keybtn" type="button" onClick={onSettings}><span className={`dot${hasKey ? " ok" : ""}`} />{hasKey ? "Gemini on" : "Add Gemini key"}</button>
+          </span>
         </div>
       </header>
       <nav className="tabbar" aria-label="Pages"><div className="seg" ref={barRef}>{links("tab")}</div></nav>

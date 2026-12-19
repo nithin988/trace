@@ -15,7 +15,7 @@ export function TailorPage() {
   return (
     <>
       <LargeTitle title="Tailor">For openings you found outside this list: a company site, LinkedIn, a referral. Paste the description or the link.</LargeTitle>
-      <div className="stack" style={{ maxWidth: 820 }}>
+      <div className="stack">
         {recent.length > 0 && <>
           <h2 className="sec" style={{ marginTop: 6 }}>Recent<span className="count">{recent.length}</span></h2>
           <div className="group">{recent.slice(0, 6).map((r) => (

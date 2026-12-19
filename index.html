@@ -11,6 +11,13 @@
     <script>
       // First open of a session plays a navy intro; paint navy now so there is no white flash before it mounts.
       try { if (sessionStorage.getItem("trace.intro") === null) document.documentElement.style.background = "#0b1220"; } catch (e) {}
+      // Saved appearance, applied before first paint so the page never flashes the wrong theme.
+      try {
+        var s = JSON.parse(localStorage.getItem("sde.settings") || "{}"), r = document.documentElement;
+        if (s.theme === "light" || s.theme === "dark") r.setAttribute("data-theme", s.theme);
+        if (s.tone === "neutral" || s.tone === "deep") r.setAttribute("data-tone", s.tone);
+        if (s.accent === "teal" || s.accent === "vermilion" || s.accent === "graphite") r.setAttribute("data-accent", s.accent);
+      } catch (e) {}
     </script>
     <title>trace</title>
   </head>

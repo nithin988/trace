@@ -1,4 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AppearanceSheet } from "./AppearanceSheet";
+import { applyAppearance } from "@/ui/brand/appearance";
+import { settingsStore } from "@/state/stores";
+import { useStore } from "@/state/createStore";
 import { TraceIntro, shouldPlayIntro } from "@/ui/brand/TraceIntro";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Nav } from "./Nav";
@@ -13,11 +17,14 @@ import { ProfilePage } from "@/ui/pages/ProfilePage";
 
 export function App() {
   const [settings, setSettings] = useState(false);
+  const [looks, setLooks] = useState(false);
+  const prefs = useStore(settingsStore);
+  useEffect(() => { applyAppearance(prefs); }, [prefs.theme, prefs.tone, prefs.accent]); // eslint-disable-line react-hooks/exhaustive-deps
   // Once per tab session. The app below mounts and loads data immediately; the intro only covers it.
   const [intro, setIntro] = useState(shouldPlayIntro);
   return (
     <HashRouter>
-      <Nav onSettings={() => setSettings(true)} />
+      <Nav onSettings={() => setSettings(true)} onAppearance={() => setLooks(true)} />
       <main id="view">
         <ErrorBoundary>
           <Routes>
@@ -30,6 +37,7 @@ export function App() {
         </ErrorBoundary>
       </main>
       {settings && <SettingsSheet onDismiss={() => setSettings(false)} />}
+      {looks && <AppearanceSheet onDismiss={() => setLooks(false)} />}
       <ToastHost />
       {intro && <TraceIntro onComplete={() => setIntro(false)} />}
     </HashRouter>
