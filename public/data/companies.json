@@ -1,10 +1,6 @@
 {
-  "generated_at": "2026-12-20T07:05:34.522304+00:00",
+  "generated_at": "2026-12-20T09:21:30.896177+00:00",
   "tracked": [
-    {
-      "name": "Adobe",
-      "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced"
-    },
     {
       "name": "Affirm",
       "url": "https://job-boards.greenhouse.io/affirm"
@@ -98,6 +94,10 @@
       "url": "https://job-boards.greenhouse.io/lyft"
     },
     {
+      "name": "Mastercard",
+      "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
+    },
+    {
       "name": "Meesho",
       "url": "https://jobs.lever.co/meesho"
     },
@@ -106,8 +106,16 @@
       "url": "https://job-boards.greenhouse.io/mongodb"
     },
     {
+      "name": "Nvidia",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
+    },
+    {
       "name": "Okta",
       "url": "https://job-boards.greenhouse.io/okta"
+    },
+    {
+      "name": "Oracle",
+      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions"
     },
     {
       "name": "PagerDuty",
@@ -180,6 +188,10 @@
   ],
   "manual": [
     {
+      "name": "Adobe",
+      "url": "https://www.google.com/search?q=Adobe%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Apple",
       "url": "https://jobs.apple.com/en-in/search?location=india-INDC"
     },
@@ -208,20 +220,8 @@
       "url": "https://jobs.intuit.com/search-jobs/India"
     },
     {
-      "name": "Mastercard",
-      "url": "https://www.google.com/search?q=Mastercard%20careers%20software%20engineer%20India"
-    },
-    {
       "name": "Microsoft",
       "url": "https://jobs.careers.microsoft.com/global/en/search?q=Software%20Engineer&lc=India"
-    },
-    {
-      "name": "Nvidia",
-      "url": "https://www.google.com/search?q=Nvidia%20careers%20software%20engineer%20India"
-    },
-    {
-      "name": "Oracle",
-      "url": "https://www.google.com/search?q=Oracle%20careers%20software%20engineer%20India"
     },
     {
       "name": "PhonePe",
