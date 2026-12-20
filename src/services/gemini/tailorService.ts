@@ -1,3 +1,4 @@
+import { ALGO_VERSION } from "@/domain/version";
 import { AnalysisSchema, DraftSchema, ProfileSchema } from "@/domain/schemas";
 import type { Analysis, Profile, Resume, TailorResult } from "@/domain/schemas";
 import { enforce } from "@/domain/guardrails";
@@ -65,7 +66,7 @@ export function createTailorService(client: GeminiClient) {
       if (better.score >= cov.score && retry.unverifiedNumbers.length <= resume.unverifiedNumbers.length) { resume = retry; cov = better; }
     }
     step("done");
-    return { key: req.key, at: Date.now(), company: req.company, role: req.role, url: req.url, jd, notes: req.notes, analysis, resume, coverage: cov };
+    return { key: req.key, at: Date.now(), algo: ALGO_VERSION, company: req.company, role: req.role, url: req.url, jd, notes: req.notes, analysis, resume, coverage: cov };
   }
 
   async function importProfile(text: string): Promise<Profile> {

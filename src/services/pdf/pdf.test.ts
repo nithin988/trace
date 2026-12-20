@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DraftSchema } from "@/domain/schemas";
 import { enforce } from "@/domain/guardrails";
 import { STARTER_PROFILE as P } from "@/domain/starter";
-import { buildPdf, pdfFileName, toPdfText } from "./pdf";
+import { buildPdf, pdfFileName, resumeAsPlainText, toPdfText } from "./pdf";
 
 const resume = enforce(
   DraftSchema.parse({
@@ -12,6 +12,15 @@ const resume = enforce(
   }),
   { ...P, contact: { ...P.contact, email: "a@example.com", phone: "+91 00000 00000" } },
 );
+
+describe("section order", () => {
+  it("puts Experience first, then Skills, Projects, Education, Achievements", () => {
+    const text = resumeAsPlainText({ ...resume, achievements: ["Won a hackathon"] });
+    const at = ["EXPERIENCE", "SKILLS", "PROJECTS", "EDUCATION", "ACHIEVEMENTS"].map((h) => text.indexOf(h));
+    expect(at.every((n) => n >= 0)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+  });
+});
 
 describe("buildPdf", () => {
   it("fits a full resume on one A4 page by shrinking the font", async () => {

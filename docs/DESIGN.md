@@ -1,4 +1,4 @@
-# trace: design sheet
+# Trace: design sheet
 
 A browser-native assistant for software engineers. It scans career pages, tailors a resume from real experience and keeps your claims honest. The interface should feel like a developer tool (calm, exact, fast), not a recruiting site.
 
@@ -19,7 +19,7 @@ Tone: precise, quiet, a little technical. Plain sentences. No exclamation marks,
 | Piece | Spec |
 |---|---|
 | Mark | One continuous 1.7 px round-capped line on a 32 px grid, drawn from the brand sheet. It leaves a hollow node at the top right, runs left and makes a U-turn, runs right across the full width and makes a second U-turn, turns down into a stem, hooks round the bottom and ends in a second hollow node. Path: `M18.38 5.08H8.2A2.75 2.75 0 0 0 8.2 10.59H24A2.51 2.51 0 0 1 24 15.61H15.61A2.66 2.66 0 0 0 12.95 18.27V25.87A2.89 2.89 0 0 0 18.72 25.87V24.43`. Nodes `r=1.9` at `(20.28, 5.08)` and `(18.72, 22.53)`. Single source: `LOGO_PATH` and `LOGO_NODES` in `primitives.tsx`; the favicon and `public/brand/*.svg` copy the same numbers. |
-| Wordmark | `trace`, lower case, Inter 650, tracking -0.035em. Never capitalised, never "Trace" in the UI. |
+| Wordmark | `trace`, lower case, Inter 650, tracking -0.035em, as drawn on the brand sheet. Only the logo lockup is lower case. In running text (browser tab, README, descriptions, messages) the name is written "Trace". |
 | Lockup | Mark then wordmark, gap 9 px, mark 26 px high in the app header. |
 | App icon / favicon | Mark in `#3b82f6` on a `#0b1220` tile, corner radius 25% (`public/favicon.svg`). |
 | Colour | Mark follows `--accent`. Single-colour use: ink on light, white on navy. |
@@ -77,9 +77,9 @@ The half-filled circle in the top bar opens Appearance. Three choices, kept in t
 
 | Choice | Options | Attribute |
 |---|---|---|
-| Theme | System (default), Light, Dark | `data-theme` |
+| Theme | Light (default), Dark, System | `data-theme` |
 | Background | Default (mist / navy), Neutral (paper / graphite), Deep (slate / black) | `data-tone` |
-| Button colour | Cobalt (default), Teal, Vermilion, Graphite | `data-accent` |
+| Button colour | Graphite (default), Green, Vermilion, Cobalt | `data-accent` |
 
 The logo stays brand cobalt whatever button colour is chosen (`--brand-mark`). Every accent and tone was checked for 4.5:1 text contrast in both themes.
 

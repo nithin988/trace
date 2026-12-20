@@ -12,7 +12,7 @@ const TONES: { value: Settings["tone"]; label: string; light: string; dark: stri
 ];
 const ACCENTS: { value: Settings["accent"]; label: string; color: string }[] = [
   { value: "cobalt", label: "Cobalt", color: "#2563eb" },
-  { value: "teal", label: "Teal", color: "#0f766e" },
+  { value: "teal", label: "Green", color: "#0f766e" },
   { value: "vermilion", label: "Vermilion", color: "#c93a14" },
   { value: "graphite", label: "Graphite", color: "#0b1220" },
 ];

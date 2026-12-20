@@ -19,6 +19,17 @@ export const ExperienceSchema = z.object({
 export const ProjectSchema = z.object({ name: text, tech: text, link: text, bullets: list(z.string()) });
 export const EducationSchema = z.object({ school: text, degree: text, dates: text });
 
+/** What to look for in the wide openings pool. Empty keywords means the curated entry-level feed. */
+export const SearchSchema = z.object({
+  /** Role words, comma or line separated: "react, full stack, platform engineer". Any one in a title is a match. */
+  keywords: text,
+  /** Words that rule a title out: "intern, manager". */
+  exclude: text,
+  level: z.enum(["entry", "early", "mid", "senior", "any"]).catch("entry").default("entry"),
+  /** Cities, comma separated. Empty means all of India. */
+  locations: text,
+});
+
 export const ProfileSchema = z.object({
   contact: ContactSchema.default(() => ContactSchema.parse({})),
   summary: text,
@@ -36,6 +47,7 @@ export const ProfileSchema = z.object({
   never: text,
   /** Master notes: anything verified that is not in the sections above (full resume text, project write-ups, numbers). */
   facts: text,
+  search: SearchSchema.default(() => SearchSchema.parse({})),
 });
 
 // ---------- jobs feed (written by scripts/fetch_jobs.py) ----------
@@ -43,6 +55,8 @@ export const JobSchema = z.object({
   id: z.string(), company: z.string(), title: z.string(), location: z.string().default(""),
   url: z.string(), first_seen: z.string().default(""), is_new: z.boolean().default(false),
   description: z.string().default(""),
+  /** Experience floor the employer states (Amazon only). More reliable than the title. */
+  min_years: z.number().nullish(),
 });
 export const JobsFeedSchema = z.object({
   label: z.string().default(""), generated_at: z.string(), total: z.number().default(0),
@@ -97,7 +111,10 @@ export const CoverageSchema = z.object({
   score: z.number(), hit: list(z.string()), omitted: list(z.string()), gaps: list(z.string()),
 });
 export const TailorResultSchema = z.object({
-  key: z.string(), at: z.number(), company: text, role: text, url: text, jd: text, notes: text,
+  key: z.string(), at: z.number(),
+  /** Which version of the tailoring pipeline wrote this resume (see domain/version.ts). */
+  algo: z.number().default(1),
+  company: text, role: text, url: text, jd: text, notes: text,
   analysis: AnalysisSchema, resume: ResumeSchema, coverage: CoverageSchema,
 });
 
@@ -106,6 +123,7 @@ export type SkillGroup = z.infer<typeof SkillGroupSchema>;
 export type Experience = z.infer<typeof ExperienceSchema>;
 export type Project = z.infer<typeof ProjectSchema>;
 export type Education = z.infer<typeof EducationSchema>;
+export type Search = z.infer<typeof SearchSchema>;
 export type Profile = z.infer<typeof ProfileSchema>;
 export type Job = z.infer<typeof JobSchema>;
 export type JobsFeed = z.infer<typeof JobsFeedSchema>;

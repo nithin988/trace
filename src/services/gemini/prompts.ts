@@ -56,7 +56,7 @@ STYLE
 - Bullets: strong past-tense verb (present tense for the current role) + what you built + how/with what + the result if the profile gives one. No first person, no "responsible for", no buzzwords. Under 28 words.
 - Put the most relevant bullet first in each role. Use the posting's exact spelling of technologies.
 - There is NO summary section. Put the posting's keywords in Skills and inside the bullets instead.
-- Skills: keep EVERY skill in the profile (never drop one), keep the groups, and put the posting's terms first within each group. This section sits right below the summary, so make it dense with real matches.
+- Skills: keep EVERY skill in the profile (never drop one), keep the groups, and put the posting's terms first within each group. The resume order is Experience, Skills, Projects, Education, Achievements. Skills still gets scanned by ATS parsers, so make it dense with real matches.
 - ONE PAGE: at most 4 bullets for the newest role, 3 for the next, 2 for older roles, and 2 projects (the most relevant) with 2 bullets each.`;
 
 const roleLines = (rs: { company: string; title: string; dates?: string; name?: string; tech?: string; bullets: string[] }[]) =>

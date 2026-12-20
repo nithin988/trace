@@ -13,6 +13,7 @@ import html as htmllib
 import json
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,7 +27,41 @@ DATA_DIR = ROOT / "public" / "data"
 HEADERS = {"User-Agent": "job-scanner/1.0 (personal job search tool)"}
 TIMEOUT = 20
 
+
+def _send(method, url, **kw):
+    """requests with a polite retry: 429 and 5xx back off (honouring Retry-After) before giving up.
+    Workday tenants rate-limit a daily scan from a shared CI address, which used to drop whole companies."""
+    last = None
+    for attempt in range(4):
+        r = requests.request(method, url, headers=HEADERS, timeout=TIMEOUT, **kw)
+        if r.status_code not in (429, 500, 502, 503, 504):
+            r.raise_for_status()
+            return r
+        last = r
+        try:
+            wait = float(r.headers.get("Retry-After", ""))
+        except ValueError:
+            wait = 0
+        time.sleep(min(60, max(wait, 2 ** attempt * 3)))
+    last.raise_for_status()
+    return last
+
+
+def http_get(url):
+    return _send("GET", url)
+
+
+def http_post(url, body):
+    return _send("POST", url, json=body)
+
 # --- shared filtering building blocks ---------------------------------------
+
+# Wider than LOCATION_INCLUDE: the whole country, for the search pool.
+INDIA = re.compile(
+    r"\b(india|hyderabad|bengaluru|bangalore|chennai|pune|mumbai|delhi|gurgaon|gurugram|noida|kolkata|"
+    r"ahmedabad|kochi|cochin|coimbatore|trivandrum|thiruvananthapuram|jaipur|indore|chandigarh|mysuru|mysore|remote\s*-?\s*in)\b",
+    re.IGNORECASE,
+)
 
 LOCATION_INCLUDE = re.compile(
     r"\b(hyderabad|bengaluru|bangalore|india)\b", re.IGNORECASE
@@ -186,8 +221,7 @@ PROFILES = {
 def fetch_greenhouse(cfg):
     token = cfg["token"]
     url = f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=false"
-    r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
-    r.raise_for_status()
+    r = http_get(url)
     out = []
     for j in r.json().get("jobs", []):
         out.append(
@@ -215,8 +249,7 @@ def fetch_workday(cfg):
             "offset": offset,
             "searchText": "engineer",
         }
-        r = requests.post(api_url, json=body, headers=HEADERS, timeout=TIMEOUT)
-        r.raise_for_status()
+        r = http_post(api_url, body)
         data = r.json()
         postings = data.get("jobPostings", [])
         if not postings:
@@ -234,14 +267,14 @@ def fetch_workday(cfg):
         offset += page_size
         if offset >= data.get("total", 0):
             break
+        time.sleep(0.6)  # stay under the tenant rate limit
     return out
 
 
 def fetch_lever(cfg):
     token = cfg["token"]
     url = f"https://api.lever.co/v0/postings/{token}?mode=json"
-    r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
-    r.raise_for_status()
+    r = http_get(url)
     out = []
     for j in r.json():
         categories = j.get("categories", {}) or {}
@@ -273,7 +306,7 @@ def fetch_oracle_fusion(cfg):
             f"offset={offset},keyword=%22{keyword}%22"
         )
         url = f"{base}?onlyData=true&expand=requisitionList.secondaryLocations&finder={finder}"
-        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+        r = http_get(url)
         r.raise_for_status()
         item = r.json()["items"][0]
         reqs = item.get("requisitionList", [])
@@ -297,7 +330,7 @@ def fetch_oracle_fusion(cfg):
 def fetch_smartrecruiters(cfg):
     company = cfg["company"]
     url = f"https://api.smartrecruiters.com/v1/companies/{company}/postings?limit=100"
-    r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+    r = http_get(url)
     r.raise_for_status()
     out = []
     for p in r.json().get("content", []):
@@ -337,7 +370,7 @@ def fetch_amazon(cfg):
                 f"?base_query={base_query}&loc_query=India"
                 f"&offset={offset}&result_limit={page_size}"
             )
-            r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            r = http_get(url)
             r.raise_for_status()
             data = r.json()
             jobs = data.get("jobs", [])
@@ -443,6 +476,14 @@ def load_json(path: Path, default):
     return default
 
 
+def carry_forward(pool: list, old: list, errors: list) -> list:
+    """Adds back the previous run's roles for every company named in today's errors."""
+    failed = {e.split(":", 1)[0].strip() for e in errors}
+    have = {j["id"] for j in pool}
+    kept = [dict(j, is_new=False) for j in old if j.get("company") in failed and j.get("id") not in have]
+    return pool + kept
+
+
 def main():
     config = load_json(CONFIG_PATH, {"companies": []})
     seen = load_json(SEEN_PATH, {})
@@ -514,6 +555,36 @@ def main():
                 known[old["id"].split("::", 1)[1]] = old["description"]
 
     summary_lines = []
+
+    # The wide pool: every role in India from every company that was reachable today. The app filters
+    # it in the browser by the keywords, level and cities set on the Profile page, so anyone can use
+    # it, not just the two fixed profiles below. Titles only; the app reads the posting from its link.
+    bootstrap = not any(k.startswith("pool::") for k in seen)
+    pool = []
+    for company_name, raw_jobs in raw_by_company:
+        for j in raw_jobs:
+            if not j.get("title") or not INDIA.search(j.get("location", "")):
+                continue
+            pid = f"pool::{company_name}::{j['raw_id']}"
+            fresh = pid not in seen
+            first = seen.get(pid, today)
+            seen[pid] = first
+            entry = {"id": pid, "company": company_name, "title": j["title"], "location": j.get("location", ""),
+                     "url": j["url"], "first_seen": first,
+                         # the very first pool run would flag thousands of old roles as new
+                     "is_new": fresh and not bootstrap}
+            if j.get("min_years") is not None:
+                entry["min_years"] = j["min_years"]  # Amazon states its experience floor; titles alone mislead
+            pool.append(entry)
+    # A company that errored today (rate limit, outage) keeps yesterday's roles instead of vanishing.
+    pool = carry_forward(pool, load_json(DATA_DIR / "pool.json", {}).get("jobs", []), errors)
+    pool.sort(key=lambda r: (r["company"], r["title"]))
+    (DATA_DIR / "pool.json").write_text(
+        json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "total": len(pool),
+                    "bootstrap": bootstrap, "errors": errors, "jobs": pool}, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    summary_lines.append(f"pool: {len(pool)} roles in India")
 
     for profile_key, profile in PROFILES.items():
         results = []

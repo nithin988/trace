@@ -56,17 +56,17 @@ export function layoutResume(doc: jsPDF, r: Resume, fs: number, dry: boolean): n
   rows.forEach((l) => { put(l, w / 2, y + 2, { align: "center" }); y += lh; });
 
   if (r.summary) { heading("Summary"); font(); wrap(r.summary, CW).forEach((l) => { put(l, ml, y); y += lh; }); }
-  heading("Technical Skills");
-  for (const s of r.skills) {
-    // Items follow the label closely so text extraction keeps "Label: items" on one line.
-    font("bold"); const label = `${toPdfText(s.label)}:`; const lw = doc.getTextWidth(label) + 5;
-    wrap(s.items, CW - lw).forEach((line, i) => { if (i === 0) { font("bold"); put(label, ml, y); } font(); put(line, ml + lw, y); y += lh; });
-  }
   heading("Experience");
   let last = "";
   for (const x of r.experience) {
     if (x.company !== last) { twoCol(x.company, x.location); last = x.company; }
     font("italic"); twoCol(x.title, x.dates, "italic", "italic"); bullets(x.bullets);
+  }
+  heading("Technical Skills");
+  for (const s of r.skills) {
+    // Items follow the label closely so text extraction keeps "Label: items" on one line.
+    font("bold"); const label = `${toPdfText(s.label)}:`; const lw = doc.getTextWidth(label) + 5;
+    wrap(s.items, CW - lw).forEach((line, i) => { if (i === 0) { font("bold"); put(label, ml, y); } font(); put(line, ml + lw, y); y += lh; });
   }
   if (r.projects.length) { heading("Projects"); r.projects.forEach((p) => { twoCol(p.name, p.tech); bullets(p.bullets); }); }
   heading("Education");
@@ -98,9 +98,9 @@ export async function downloadPdf(r: Resume, company: string): Promise<BuiltPdf>
 }
 
 export function resumeAsPlainText(r: Resume): string {
-  const L = [r.contact.name, contactLine(r.contact), "", "SKILLS", ...r.skills.map((s) => `${s.label}: ${s.items}`), "", "EXPERIENCE"];
+  const L = [r.contact.name, contactLine(r.contact), "", "EXPERIENCE"];
   r.experience.forEach((x) => { L.push(`${x.title}, ${x.company} (${x.dates})`, ...x.bullets.map((b) => "- " + b), ""); });
-  L.push("PROJECTS"); r.projects.forEach((p) => L.push(`${p.name} | ${p.tech}`, ...p.bullets.map((b) => "- " + b)));
+  L.push("SKILLS", ...r.skills.map((s) => `${s.label}: ${s.items}`), "", "PROJECTS"); r.projects.forEach((p) => L.push(`${p.name} | ${p.tech}`, ...p.bullets.map((b) => "- " + b)));
   L.push("", "EDUCATION", ...r.education.map((e) => `${e.school}, ${e.degree} (${e.dates})`), "", "ACHIEVEMENTS", ...r.achievements.map((a) => "- " + a));
   return L.join("\n");
 }

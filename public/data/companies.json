@@ -1,6 +1,10 @@
 {
-  "generated_at": "2026-12-19T09:45:40.192667+00:00",
+  "generated_at": "2026-12-20T07:05:34.522304+00:00",
   "tracked": [
+    {
+      "name": "Adobe",
+      "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced"
+    },
     {
       "name": "Affirm",
       "url": "https://job-boards.greenhouse.io/affirm"
@@ -106,10 +110,6 @@
       "url": "https://job-boards.greenhouse.io/okta"
     },
     {
-      "name": "Oracle",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions"
-    },
-    {
       "name": "PagerDuty",
       "url": "https://job-boards.greenhouse.io/pagerduty"
     },
@@ -180,10 +180,6 @@
   ],
   "manual": [
     {
-      "name": "Adobe",
-      "url": "https://www.google.com/search?q=Adobe%20careers%20software%20engineer%20India"
-    },
-    {
       "name": "Apple",
       "url": "https://jobs.apple.com/en-in/search?location=india-INDC"
     },
@@ -222,6 +218,10 @@
     {
       "name": "Nvidia",
       "url": "https://www.google.com/search?q=Nvidia%20careers%20software%20engineer%20India"
+    },
+    {
+      "name": "Oracle",
+      "url": "https://www.google.com/search?q=Oracle%20careers%20software%20engineer%20India"
     },
     {
       "name": "PhonePe",

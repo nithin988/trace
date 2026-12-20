@@ -14,12 +14,14 @@
       // Saved appearance, applied before first paint so the page never flashes the wrong theme.
       try {
         var s = JSON.parse(localStorage.getItem("sde.settings") || "{}"), r = document.documentElement;
-        if (s.theme === "light" || s.theme === "dark") r.setAttribute("data-theme", s.theme);
+        // First visit: light theme, graphite buttons. People change both from the Appearance button.
+        var th = s.theme || "light", ac = s.accent || "graphite";
+        if (th === "light" || th === "dark") r.setAttribute("data-theme", th);
         if (s.tone === "neutral" || s.tone === "deep") r.setAttribute("data-tone", s.tone);
-        if (s.accent === "teal" || s.accent === "vermilion" || s.accent === "graphite") r.setAttribute("data-accent", s.accent);
+        if (ac === "teal" || ac === "vermilion" || ac === "graphite") r.setAttribute("data-accent", ac);
       } catch (e) {}
     </script>
-    <title>trace</title>
+    <title>Trace</title>
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,4 @@
-# trace
+# Trace
 
 > Find the role. Fit the resume.
 
@@ -30,6 +30,7 @@ public/data/*.json  ◄── scripts/fetch_jobs.py (Python, daily GitHub Action
 │   schemas.ts      zod schemas = types for storage, feed, LLM output  │
 │   guardrails.ts   enforce(): the model proposes, this code decides   │
 │   trace.ts        links each resume bullet to the line you wrote     │
+│   search.ts       filters the openings pool by the profile search    │
 │   coverage.ts     deterministic keyword score (model never grades)   │
 │ services/   I/O behind small interfaces, dependency-injected         │
 │   gemini/   client (key rotation, retry, error taxonomy),            │
@@ -56,6 +57,8 @@ Typical cost is two model calls per resume (three when the repair pass runs).
 
 - **Model output is untrusted input.** Every response is parsed with zod; failures surface as typed errors, not broken UI.
 - **Guardrails are plain functions** (`domain/guardrails.ts`) with unit tests, so honesty does not depend on prompt wording.
+- **Search is yours to set.** The daily scan (GitHub Actions, 04:00 UTC) keeps every India role from every reachable company in `public/data/pool.json`. On the Profile page you give role keywords, a level and cities, and Openings filters that pool in the browser. With no keywords it shows the curated entry-level feed. Level in the pool is read from the title, so entry-level searches also keep the curated feed, which reads Amazon's own experience requirement.
+- **Older resumes can be redone.** Each saved resume records which version of the tailoring pipeline wrote it (`domain/version.ts`). Bump the number after a pipeline change and Openings offers "Update N older resumes".
 - **Every bullet links to its source.** After tailoring, "Where each line comes from" matches each bullet to the closest line in your profile or master notes (`domain/trace.ts`) and marks it as your words, reworded, loosely based, or without a close source. It is computed in code, not reported by the model, and it flags numbers the source does not contain.
 - **Local-first privacy.** The profile, results and API key live in `localStorage`. The repo contains no personal data; the starter profile is the resume already public in the portfolio and has no phone or email.
 - **Text PDFs, not screenshots.** Selectable text with standard fonts, so applicant-tracking systems parse it. jsPDF is loaded on demand.

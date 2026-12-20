@@ -1,3 +1,4 @@
+import { ALGO_VERSION } from "@/domain/version";
 import { describe, expect, it, vi } from "vitest";
 import type { z } from "zod";
 import { STARTER_PROFILE as P } from "@/domain/starter";
@@ -25,6 +26,7 @@ describe("tailor pipeline", () => {
     const r = await createTailorService(client).tailor({ ...req, onStep: (s) => steps.push(s) });
     expect(client.generateJson).toHaveBeenCalledTimes(2);
     expect(steps).toEqual(["analyze", "write", "check", "done"]);
+    expect(r.algo).toBe(ALGO_VERSION);
     expect(r.coverage.hit).toContain("React");
     expect(r.coverage.gaps).toContain("Kubernetes");
     expect(r.coverage.score).toBe(60);

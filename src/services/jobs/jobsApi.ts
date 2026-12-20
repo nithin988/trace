@@ -11,4 +11,6 @@ async function getJson<T>(file: string, parse: (x: unknown) => T, fresh: boolean
 }
 
 export const fetchFeed = (fresh = false): Promise<JobsFeed> => getJson("jobs-nithin.json", (x) => JobsFeedSchema.parse(x), fresh);
+/** Every India role at every reachable company, titles only. Filtered in the browser by the Profile search. */
+export const fetchPool = (fresh = false): Promise<JobsFeed> => getJson("pool.json", (x) => JobsFeedSchema.parse(x), fresh);
 export const fetchTracked = (fresh = false): Promise<Tracked> => getJson("companies.json", (x) => TrackedSchema.parse(x), fresh);

@@ -39,8 +39,6 @@ export const Paper = memo(forwardRef<PaperHandle, PaperProps>(function Paper({ r
       <h1>{c.name}</h1>
       <div className="contact">{contact.map((x, i) => <span key={i}>{i ? " | " : ""}{x}</span>)}</div>
       {r.summary && <><h2>Summary</h2><p>{r.summary}</p></>}
-      <h2>Technical Skills</h2>
-      {r.skills.map((s, i) => <div className="sk" key={i}><b>{s.label}:</b><span>{s.items}</span></div>)}
       <h2>Experience</h2>
       {r.experience.map((x, i) => {
         const head = x.company !== last; last = x.company;
@@ -52,6 +50,8 @@ export const Paper = memo(forwardRef<PaperHandle, PaperProps>(function Paper({ r
           </div>
         );
       })}
+      <h2>Technical Skills</h2>
+      {r.skills.map((s, i) => <div className="sk" key={i}><b>{s.label}:</b><span>{s.items}</span></div>)}
       {r.projects.length > 0 && <><h2>Projects</h2>{r.projects.map((p, i) => (
         <div key={i}><div className="ln"><b>{p.name}</b><i>{p.tech}</i></div><ul>{p.bullets.map((b, j) => <li key={j}>{b}</li>)}</ul></div>
       ))}</>}

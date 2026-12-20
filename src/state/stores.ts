@@ -13,9 +13,9 @@ export const SettingsSchema = z.object({
   /** Tailor new openings in the background as soon as the list loads. */
   auto: z.boolean().default(true),
   /** Appearance. Applied as attributes on <html>; see the token block in app.css. */
-  theme: z.enum(["system", "light", "dark"]).default("system"),
+  theme: z.enum(["system", "light", "dark"]).default("light"),
   tone: z.enum(["default", "neutral", "deep"]).default("default"),
-  accent: z.enum(["cobalt", "teal", "vermilion", "graphite"]).default("cobalt"),
+  accent: z.enum(["cobalt", "teal", "vermilion", "graphite"]).default("graphite"),
 });
 export const settingsStore = createStore("settings", SettingsSchema, () => SettingsSchema.parse({}));
 export const apiKeys = () => settingsStore.get().keys.split(/[\s,]+/).filter(Boolean);
