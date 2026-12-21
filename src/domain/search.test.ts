@@ -66,3 +66,18 @@ describe("mergeOpenings", () => {
     expect(mergeOpenings(cur, pool, S({ keywords: "software", level: "any" })).map((j) => j.id)).toEqual(["pool::Amazon::1", "pool::Stripe::9"]);
   });
 });
+
+describe("experience floor and titles", () => {
+  const job = (title: string, min_years?: number): Job => ({ id: `pool::X::${title}`, company: "X", title, location: "Bengaluru, India", url: "u", first_seen: "", is_new: false, ...(min_years === undefined ? {} : { min_years }) } as Job);
+  const s = { keywords: "engineer", exclude: "", level: "early" as const, locations: "" };
+  it("keeps any engineer title when the posting asks for one year or less", () => {
+    expect(filterPool([job("Backend Engineer", 1), job("Platform Engineer", 0)], s)).toHaveLength(2);
+  });
+  it("drops a plain software engineer role that asks for more than one year", () => {
+    expect(filterPool([job("Software Engineer", 3)], s)).toHaveLength(0);
+  });
+  it("does not treat Member of Technical Staff as senior", () => {
+    expect(titleLevel("Member of Technical Staff")).toBe("unmarked");
+    expect(titleLevel("Staff Software Engineer")).toBe("senior");
+  });
+});

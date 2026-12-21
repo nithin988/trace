@@ -134,6 +134,26 @@ def min_years_required(text: str):
     return int(match.group(1)) if match else None
 
 
+# Any employer's posting text: the first "N years ... experience" (or "experience ... N years") is
+# taken as the floor. A range like "0-2 years" or "1-3 years" counts its lower end, which is what
+# someone with that much experience needs to clear. Returns None when the text names no number.
+_YEARS_NEAR_EXPERIENCE = re.compile(
+    r"(\d{1,2})\s*(?:\+|(?:-|\u2013|to)\s*\d{1,2}\+?)?\s*(?:\+\s*)?years?[^.\n]{0,60}?experience"
+    r"|experience[^.\n]{0,60}?(\d{1,2})\s*(?:\+|(?:-|\u2013|to)\s*\d{1,2}\+?)?\s*(?:\+\s*)?years?",
+    re.IGNORECASE,
+)
+_FRESHER_TEXT = re.compile(r"\b(freshers?|fresh\s*graduates?|new\s*grads?|no\s+(prior\s+)?(work\s+)?experience)\b", re.IGNORECASE)
+
+
+def years_from_posting(text: str):
+    if not text:
+        return None
+    m = _YEARS_NEAR_EXPERIENCE.search(text)
+    if m:
+        return int(m.group(1) or m.group(2))
+    return 0 if _FRESHER_TEXT.search(text) else None
+
+
 def title_states_years_over(title: str, cap: int) -> bool:
     for m in YEARS_IN_TITLE.finditer(title):
         if int(m.group(1)) > cap:
@@ -220,16 +240,20 @@ PROFILES = {
 
 def fetch_greenhouse(cfg):
     token = cfg["token"]
-    url = f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=false"
+    url = f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true"
     r = http_get(url)
     out = []
     for j in r.json().get("jobs", []):
+        location = (j.get("location") or {}).get("name", "")
+        # Posting text is only read for India roles, to keep the work and the file small.
+        years = years_from_posting(clean_text(j.get("content", ""))) if INDIA.search(location) else None
         out.append(
             {
                 "raw_id": str(j.get("id")),
                 "title": j.get("title", ""),
-                "location": (j.get("location") or {}).get("name", ""),
+                "location": location,
                 "url": j.get("absolute_url", ""),
+                "min_years": years,
             }
         )
     return out
@@ -284,6 +308,8 @@ def fetch_lever(cfg):
                 "title": j.get("text", ""),
                 "location": categories.get("location", ""),
                 "url": j.get("hostedUrl", ""),
+                "min_years": years_from_posting(j.get("descriptionPlain", "") + "\n" + "\n".join(
+                    f"{x.get('text', '')}\n{clean_text(x.get('content', ''))}" for x in j.get("lists", []) or [])),
                 "description": clean_text(j.get("descriptionPlain", "") + "\n" + "\n".join(
                     f"{x.get('text', '')}\n{clean_text(x.get('content', ''))}" for x in j.get("lists", []) or [])),
             }

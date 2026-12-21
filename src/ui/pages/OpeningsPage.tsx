@@ -70,7 +70,7 @@ export function OpeningsPage() {
             <button key={j.id} className={`item rise${applied[j.id] ? " done" : ""}`} style={{ "--i": i++ } as React.CSSProperties} onClick={() => nav(`/openings/${encodeURIComponent(j.id)}`)}>
               <Monogram name={j.company} />
               <div><div className="t">{j.title}</div>
-                <div className="m"><span>{j.company}</span><span>{j.location}</span>{j.is_new && <Pill tone="new">New</Pill>}{applied[j.id] && <Pill>Applied {applied[j.id]}</Pill>}</div></div>
+                <div className="m"><span>{j.company}</span><span>{j.location}</span>{j.min_years != null && <span>{j.min_years === 0 ? "No experience needed" : `Asks ${j.min_years}+ yr`}</span>}{j.is_new && <Pill tone="new">New</Pill>}{applied[j.id] && <Pill>Applied {applied[j.id]}</Pill>}</div></div>
               <span className="end">{r && <Pill tone={r.coverage.score >= 70 ? "new" : "warn"}>Tailored {r.coverage.score}</Pill>}<Chevron /></span>
             </button>
           );
