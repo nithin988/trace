@@ -7,6 +7,7 @@ import { useJobs } from "@/ui/hooks/useJobs";
 import { useStore } from "@/state/createStore";
 import { apiKeys, appliedStore, profileStore, resultsStore, settingsStore } from "@/state/stores";
 import { mergeOpenings, searchActive } from "@/domain/search";
+import { DEFAULT_SEARCH } from "@/domain/starter";
 import { canTailor, outdatedJobs, pendingJobs, tailorBatch } from "@/services/batchTailor";
 import { Segmented } from "@/ui/components/Segmented";
 import { Chevron, Empty, LargeTitle, Monogram, Pill } from "@/ui/components/primitives";
@@ -18,7 +19,8 @@ export interface OpeningsContext { jobs: Job[]; loading: boolean }
 export function OpeningsPage() {
   const nav = useNavigate();
   const profile = useStore(profileStore);
-  const searching = searchActive(profile.search);
+  const search = searchActive(profile.search) ? profile.search : DEFAULT_SEARCH;
+  const searching = true;
   const { feed, pool, tracked, error, loading, refresh } = useJobs(searching);
   const applied = useStore(appliedStore);
   const results = useStore(resultsStore);
@@ -27,7 +29,7 @@ export function OpeningsPage() {
   const [company, setCompany] = useState("");
   const [batch, setBatch] = useState<{ done: number; total: number } | null>(null);
 
-  const jobs = useMemo(() => mergeOpenings(feed?.jobs ?? [], pool?.jobs ?? [], profile.search), [feed, pool, profile.search]);
+  const jobs = useMemo(() => mergeOpenings(feed?.jobs ?? [], pool?.jobs ?? [], search), [feed, pool, search]);
   const [shown, setShown] = useState(120);
   const companies = useMemo(() => [...new Set(jobs.map((j) => j.company))].sort(), [jobs]);
   const list = jobs.filter((j) =>
@@ -80,7 +82,7 @@ export function OpeningsPage() {
   return (
     <>
       <LargeTitle title="Openings">{searching
-        ? <>Roles across every scanned company that match <b>{profile.search.keywords.split(/[,\n;]+/).map((x) => x.trim()).filter(Boolean).slice(0, 4).join(", ")}</b>. <Link to="/profile">Change search</Link></>
+        ? <>Roles across every scanned company that match <b>{search.keywords.split(/[,\n;]+/).map((x) => x.trim()).filter(Boolean).slice(0, 4).join(", ")}</b>. <Link to="/profile">Change search</Link></>
         : <>Entry-level SDE roles from company career APIs, refreshed every morning. Open one to tailor a resume and download it. <Link to="/profile">Search other roles</Link></>}</LargeTitle>
       {searching && !loading && !pool && <div className="note">The wider search could not load, so this is the curated list only. Press Refresh to try again.</div>}
       <div className="stats">

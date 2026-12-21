@@ -79,19 +79,19 @@ export function ProfilePage() {
             <textarea className="field" rows={2} aria-label="Role keywords" placeholder="react, full stack, platform engineer, data engineer" value={P.search.keywords} onChange={(e) => update((p) => { p.search.keywords = e.target.value; })} />
           </label>
           <div className="actions" style={{ margin: "8px 0 0" }}>
-            <button className="btn sm" onClick={() => update((p) => { p.search.keywords = SUGGESTED_KEYWORDS; })}>Use entry-level software keywords</button>
+            <button className="btn sm" onClick={() => update((p) => { p.search.keywords = SUGGESTED_KEYWORDS; })}>Use the suggested engineer keywords</button>
             {P.search.keywords && <button className="btn sm" onClick={() => update((p) => { p.search.keywords = ""; })}>Clear</button>}
           </div>
           <div className="row2" style={{ marginTop: 12 }}>
             <label className="f">Level
               <select className="field" aria-label="Level" value={P.search.level} onChange={(e) => update((p) => { p.search.level = e.target.value as Profile["search"]["level"]; })}>
-                <option value="entry">Entry level (title says so)</option><option value="early">Entry or unlabelled</option><option value="mid">Mid level</option><option value="senior">Senior, lead, manager</option><option value="any">Any level</option>
+                <option value="entry">Fresher only (title says so)</option><option value="early">Up to about 1.5 years (SDE 1, unlabelled titles)</option><option value="mid">Mid level</option><option value="senior">Senior, lead, manager</option><option value="any">Any level</option>
               </select>
             </label>
             <Text label="Cities" value={P.search.locations} placeholder="All of India" onChange={(v) => update((p) => { p.search.locations = v; })} />
           </div>
           <div style={{ marginTop: 12 }}><Text label="Leave out" value={P.search.exclude} placeholder="intern, manager" onChange={(v) => update((p) => { p.search.exclude = v; })} /></div>
-          <p className="sub" style={{ marginTop: 10 }}>{P.search.keywords.trim() ? "Openings now searches every company's India roles for these. Level is read from the job title, so check a role's real requirements before you apply." : "With no keywords, Openings shows the curated entry-level feed."}</p>
+          <p className="sub" style={{ marginTop: 10 }}>{P.search.keywords.trim() ? "Openings now searches every company's India roles for these. Level is read from the job title, so check a role's real requirements before you apply." : "With no keywords, Openings uses the suggested engineer keywords at the 1.5-year level."}</p>
         </Section>
         <Section title="Contact" sub="Shown at the top of every resume.">
           <div className="row3">

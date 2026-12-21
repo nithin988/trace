@@ -1,7 +1,10 @@
 import type { Profile } from "./schemas";
 
 /** A reasonable first search for an entry-level software role. Shown as a one-click suggestion on the Profile page. */
-export const SUGGESTED_KEYWORDS = "software engineer, software development engineer, sde, full stack, frontend, backend, web developer, react, node";
+export const SUGGESTED_KEYWORDS = "software engineer, software development engineer, systems development engineer, system development engineer, sde, sysde, swe, engineer, developer, full stack, frontend, backend, react, node";
+
+/** Used when the profile has no keywords: roles for about one and a half years of experience, any engineer title. */
+export const DEFAULT_SEARCH = { keywords: SUGGESTED_KEYWORDS, exclude: "intern, sales, support, hardware, mechanical, civil, electrical, solutions, customer, field, network, manufacturing, services, escalation, cad, verification, operations, forward deployed, demo, quality assurance", level: "early" as const, locations: "" };
 
 /**
  * Starter profile transcribed from the resume already public in the portfolio repo.
@@ -62,5 +65,5 @@ export const STARTER_PROFILE: Profile = {
   certifications: ["MERN Stack Certification (MongoDB, Express.js, React, Node.js)"],
   personality: "Ownership of work from design to launch; cost- and performance-minded; works directly with founders and clients; picks up new stacks quickly.",
   stretch: "", never: "", facts: "",
-  search: { keywords: SUGGESTED_KEYWORDS, exclude: "intern", level: "early", locations: "" },
+  search: { ...DEFAULT_SEARCH },
 };
