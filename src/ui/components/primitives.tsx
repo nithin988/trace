@@ -30,12 +30,13 @@ export const prefersReducedMotion = () => typeof matchMedia === "function" && ma
 export const LOGO_PATH = "M18.38 5.08H8.2A2.75 2.75 0 0 0 8.2 10.59H24A2.51 2.51 0 0 1 24 15.61H15.61A2.66 2.66 0 0 0 12.95 18.27V25.87A2.89 2.89 0 0 0 18.72 25.87V24.43";
 export const LOGO_NODES = [[20.28, 5.08], [18.72, 22.53]] as const;
 
-export function Logo({ size = 26, className }: { size?: number; className?: string }) {
+export function Logo({ size = 26, className, children }: { size?: number; className?: string; children?: ReactNode }) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" className={className} fill="none" stroke="var(--brand-mark)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <path className="tr-path" pathLength={1} d={LOGO_PATH} />
       <circle className="tr-n1" cx={LOGO_NODES[0][0]} cy={LOGO_NODES[0][1]} r="1.9" />
       <circle className="tr-n2" cx={LOGO_NODES[1][0]} cy={LOGO_NODES[1][1]} r="1.9" />
+      {children}
     </svg>
   );
 }

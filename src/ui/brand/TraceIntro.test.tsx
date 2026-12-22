@@ -17,7 +17,7 @@ describe("TraceIntro", () => {
   it("completes once, after the full duration", () => {
     const done = vi.fn();
     render(<TraceIntro onComplete={done} reducedMotion={false} />);
-    act(() => { vi.advanceTimersByTime(4900); });
+    act(() => { vi.advanceTimersByTime(5400); });
     expect(done).not.toHaveBeenCalled();
     act(() => { vi.advanceTimersByTime(150); });
     expect(done).toHaveBeenCalledTimes(1);
@@ -25,9 +25,9 @@ describe("TraceIntro", () => {
 
   it("scales its stages with a custom duration", () => {
     const done = vi.fn();
-    const { getByTestId } = render(<TraceIntro onComplete={done} duration={2500} reducedMotion={false} />);
+    const { getByTestId } = render(<TraceIntro onComplete={done} duration={2750} reducedMotion={false} />);
     expect((getByTestId("trace-intro") as HTMLElement).style.getPropertyValue("--k")).toBe("0.5");
-    act(() => { vi.advanceTimersByTime(2500); });
+    act(() => { vi.advanceTimersByTime(2750); });
     expect(done).toHaveBeenCalledTimes(1);
   });
 
@@ -37,6 +37,15 @@ describe("TraceIntro", () => {
     expect(getByTestId("trace-intro").className).toContain("still");
     act(() => { vi.advanceTimersByTime(700); });
     expect(done).toHaveBeenCalledTimes(1);
+  });
+
+  it("says when the push-in starts, after the drawing", () => {
+    const pushed = vi.fn();
+    render(<TraceIntro onComplete={() => {}} onPushIn={pushed} reducedMotion={false} />);
+    act(() => { vi.advanceTimersByTime(3500); });
+    expect(pushed).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(150); });
+    expect(pushed).toHaveBeenCalledTimes(1);
   });
 
   it("can be skipped with Escape or a tap, and only fires once", () => {

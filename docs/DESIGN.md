@@ -167,7 +167,7 @@ Pages
 | `--ease` | `cubic-bezier(.32,.72,0,1)` | Sheets, view changes, thumbs. Fast start, soft landing. |
 | `--spring` | `cubic-bezier(.34,1.45,.5,1)` | Small overshoots: star toggle, chips. |
 | Press | scale 0.96, 180 ms | Buttons and rows. |
-| Intro | 5000 ms, once per tab session | Point, line drawn through the path, wordmark and tagline, then the camera pushes into the mark until it fills the screen and dissolves into the app. Skippable with Esc or a tap. Reduced motion shows the finished lockup for 0.7 s. `TraceIntro.tsx`. |
+| Intro | 5500 ms, once per tab session | Point, line drawn through the path, wordmark and tagline, then the camera pushes into the mark until it fills the screen and dissolves into the app. Skippable with Esc or a tap. Reduced motion shows the finished lockup for 0.7 s. `TraceIntro.tsx`. |
 | Loader | 1.1 s loop | The mark draws itself. Used while Openings loads. |
 | View change | 300 to 460 ms | Page cross-fade through the View Transitions API. |
 | Sheet | 420 to 550 ms | Open and close. |

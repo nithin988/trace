@@ -20,13 +20,15 @@ export function App() {
   const [looks, setLooks] = useState(false);
   const prefs = useStore(settingsStore);
   useEffect(() => { applyAppearance(prefs); }, [prefs.theme, prefs.tone, prefs.accent]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Once per tab session. The app below mounts and loads data immediately; the intro only covers it.
+  // Once per tab session. Pages mount only when the logo has been drawn: loading data during the drawing
+  // blocks the main thread and the line jumps straight to finished.
   const [intro, setIntro] = useState(shouldPlayIntro);
+  const [ready, setReady] = useState(!intro);
   return (
     <HashRouter>
       <Nav onSettings={() => setSettings(true)} onAppearance={() => setLooks(true)} />
       <main id="view">
-        <ErrorBoundary>
+        {ready && <ErrorBoundary>
           <Routes>
             <Route path="/openings" element={<OpeningsPage />}><Route path=":jobId" element={<JobSheet />} /></Route>
             <Route path="/companies" element={<CompaniesPage />} />
@@ -34,12 +36,12 @@ export function App() {
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="*" element={<Navigate to="/openings" replace />} />
           </Routes>
-        </ErrorBoundary>
+        </ErrorBoundary>}
       </main>
       {settings && <SettingsSheet onDismiss={() => setSettings(false)} />}
       {looks && <AppearanceSheet onDismiss={() => setLooks(false)} />}
       <ToastHost />
-      {intro && <TraceIntro onComplete={() => setIntro(false)} />}
+      {intro && <TraceIntro onPushIn={() => setReady(true)} onComplete={() => { setReady(true); setIntro(false); }} />}
     </HashRouter>
   );
 }
