@@ -17,7 +17,7 @@ describe("TraceIntro", () => {
   it("completes once, after the full duration", () => {
     const done = vi.fn();
     render(<TraceIntro onComplete={done} reducedMotion={false} />);
-    act(() => { vi.advanceTimersByTime(2900); });
+    act(() => { vi.advanceTimersByTime(4900); });
     expect(done).not.toHaveBeenCalled();
     act(() => { vi.advanceTimersByTime(150); });
     expect(done).toHaveBeenCalledTimes(1);
@@ -25,9 +25,9 @@ describe("TraceIntro", () => {
 
   it("scales its stages with a custom duration", () => {
     const done = vi.fn();
-    const { getByTestId } = render(<TraceIntro onComplete={done} duration={1500} reducedMotion={false} />);
+    const { getByTestId } = render(<TraceIntro onComplete={done} duration={2500} reducedMotion={false} />);
     expect((getByTestId("trace-intro") as HTMLElement).style.getPropertyValue("--k")).toBe("0.5");
-    act(() => { vi.advanceTimersByTime(1500); });
+    act(() => { vi.advanceTimersByTime(2500); });
     expect(done).toHaveBeenCalledTimes(1);
   });
 

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Logo, prefersReducedMotion } from "@/ui/components/primitives";
 
 export const INTRO_KEY = "trace.intro";
-const BASE_MS = 3000;
+const BASE_MS = 5000;
 
 /** True once per browser tab session. Reads only; the intro marks itself seen when it mounts. */
 export function shouldPlayIntro(): boolean {
@@ -12,7 +12,7 @@ export function shouldPlayIntro(): boolean {
 interface Props {
   /** Called once, when the intro has finished fading out (or was skipped). */
   onComplete: () => void;
-  /** Total length in ms. The stages scale with it. Default 3000. */
+  /** Total length in ms. The stages scale with it. Default 5000. */
   duration?: number;
   /** Overrides the system setting; used by tests. */
   reducedMotion?: boolean;
