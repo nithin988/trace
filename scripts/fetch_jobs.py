@@ -271,7 +271,7 @@ def fetch_workday(cfg):
         body = {
             "limit": page_size,
             "offset": offset,
-            "searchText": "engineer",
+            "searchText": cfg.get("search", "engineer India"),
         }
         r = http_post(api_url, body)
         data = r.json()
@@ -330,6 +330,7 @@ def fetch_oracle_fusion(cfg):
         finder = (
             f"findReqs;siteNumber={site_number},limit={page_size},"
             f"offset={offset},keyword=%22{keyword}%22"
+            + (f",location={cfg['location']}" if cfg.get("location") else "")
         )
         url = f"{base}?onlyData=true&expand=requisitionList.secondaryLocations&finder={finder}"
         r = http_get(url)
@@ -355,19 +356,25 @@ def fetch_oracle_fusion(cfg):
 
 def fetch_smartrecruiters(cfg):
     company = cfg["company"]
-    url = f"https://api.smartrecruiters.com/v1/companies/{company}/postings?limit=100"
-    r = http_get(url)
-    r.raise_for_status()
+    postings, offset = [], 0
+    for _ in range(10):
+        r = http_get(f"https://api.smartrecruiters.com/v1/companies/{company}/postings?country=in&limit=100&offset={offset}")
+        data = r.json()
+        postings += data.get("content", [])
+        offset += 100
+        if offset >= data.get("totalFound", 0):
+            break
     out = []
-    for p in r.json().get("content", []):
+    for p in postings:
         loc = p.get("location", {}) or {}
-        location = ", ".join(filter(None, [loc.get("city"), loc.get("country")]))
+        country = "India" if loc.get("country") == "in" else loc.get("country")
+        location = ", ".join(filter(None, [loc.get("city"), country]))
         out.append(
             {
                 "raw_id": p.get("id", ""),
                 "title": p.get("name", ""),
                 "location": location,
-                "url": p.get("applyUrl") or p.get("ref", ""),
+                "url": p.get("applyUrl") or f"https://jobs.smartrecruiters.com/{company}/{p.get('id', '')}",
             }
         )
     return out
@@ -454,12 +461,27 @@ def describe(cfg: dict, job: dict) -> str:
             return clean_text(r.json().get("content", ""))
         if ctype == "workday":
             base = f"https://{cfg['tenant']}.{cfg['wdHost']}.myworkdayjobs.com"
-            r = requests.get(f"{base}/wday/cxs/{cfg['tenant']}/{cfg['site']}{job['raw_id']}", headers=HEADERS, timeout=TIMEOUT)
-            r.raise_for_status()
+            r = http_get(f"{base}/wday/cxs/{cfg['tenant']}/{cfg['site']}{job['raw_id']}")
             return clean_text((r.json().get("jobPostingInfo") or {}).get("jobDescription", ""))
+        if ctype == "oracle_fusion":
+            r = http_get(f"https://{cfg['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
+                         f"?onlyData=true&expand=all&finder=ById;Id=%22{job['raw_id']}%22,siteNumber={cfg['siteNumber']}")
+            item = (r.json().get("items") or [{}])[0]
+            # requirements first, so the experience floor is the first number found
+            return clean_text("\n".join(item.get(k) or "" for k in (
+                "ExternalQualificationsStr", "ExternalDescriptionStr", "ExternalResponsibilitiesStr")))
+        if ctype == "smartrecruiters":
+            r = http_get(f"https://api.smartrecruiters.com/v1/companies/{cfg['company']}/postings/{job['raw_id']}")
+            sections = (r.json().get("jobAd") or {}).get("sections") or {}
+            return clean_text("\n".join((sections.get(k) or {}).get("text") or "" for k in ("qualifications", "jobDescription")))
     except Exception:  # noqa: BLE001 - a missing description just means the app reads the link instead
         pass
     return ""
+
+
+# Titles worth one extra request to learn the experience floor.
+ENGINEERING_TITLE = re.compile(r"(engineer|developer|sde|swe|programmer|technical staff)", re.IGNORECASE)
+NEEDS_DETAIL = {"workday", "oracle_fusion", "smartrecruiters"}
 
 
 FETCHERS = {
@@ -587,7 +609,10 @@ def main():
     # it, not just the two fixed profiles below. Titles only; the app reads the posting from its link.
     bootstrap = not any(k.startswith("pool::") for k in seen)
     pool = []
+    previous = {r["id"]: r for r in load_json(DATA_DIR / "pool.json", {}).get("jobs", [])}
+    had_company = {r["company"] for r in previous.values()}
     for company_name, raw_jobs in raw_by_company:
+        cfg = all_configs_by_name[company_name]
         for j in raw_jobs:
             if not j.get("title") or not INDIA.search(j.get("location", "")):
                 continue
@@ -598,9 +623,22 @@ def main():
             entry = {"id": pid, "company": company_name, "title": j["title"], "location": j.get("location", ""),
                      "url": j["url"], "first_seen": first,
                          # the very first pool run would flag thousands of old roles as new
-                     "is_new": fresh and not bootstrap}
+                     "is_new": fresh and not bootstrap and company_name in had_company}
             if j.get("min_years") is not None:
-                entry["min_years"] = j["min_years"]  # Amazon states its experience floor; titles alone mislead
+                entry["min_years"] = j["min_years"]  # the employer states a floor; titles alone mislead
+            elif cfg.get("type") in NEEDS_DETAIL and ENGINEERING_TITLE.search(j["title"]) and not SENIORITY_EXCLUDE.search(j["title"]):
+                old = previous.get(pid, {})
+                if old.get("checked"):
+                    years = old.get("min_years")
+                    entry["checked"] = True
+                else:
+                    text = describe(cfg, j)
+                    years = years_from_posting(text)
+                    if text:
+                        entry["checked"] = True
+                    time.sleep(0.3)
+                if years is not None:
+                    entry["min_years"] = years
             pool.append(entry)
     # A company that errored today (rate limit, outage) keeps yesterday's roles instead of vanishing.
     pool = carry_forward(pool, load_json(DATA_DIR / "pool.json", {}).get("jobs", []), errors)

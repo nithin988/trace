@@ -235,12 +235,6 @@
       "verified": true
     },
     {
-      "name": "Visa",
-      "type": "manual",
-      "url": "https://usa.visa.com/careers.html",
-      "verified": false
-    },
-    {
       "name": "Qualcomm",
       "type": "manual",
       "url": "https://careers.qualcomm.com/careers-home/jobs?keyword=software%20engineer&location=India",
@@ -393,6 +387,223 @@
       "tenant": "cisco",
       "wdHost": "wd5",
       "site": "Cisco_Careers"
+    },
+    {
+      "name": "Visa",
+      "type": "workday",
+      "tenant": "visa",
+      "wdHost": "wd5",
+      "site": "Visa",
+      "verified": true
+    },
+    {
+      "name": "PayPal",
+      "type": "workday",
+      "tenant": "paypal",
+      "wdHost": "wd1",
+      "site": "jobs",
+      "verified": true
+    },
+    {
+      "name": "American Express",
+      "type": "oracle_fusion",
+      "host": "egug.fa.us2.oraclecloud.com",
+      "siteNumber": "CX_1",
+      "keyword": "engineer",
+      "location": "India",
+      "verified": true
+    },
+    {
+      "name": "Goldman Sachs",
+      "type": "oracle_fusion",
+      "host": "hdpc.fa.us2.oraclecloud.com",
+      "siteNumber": "LateralHiring",
+      "keyword": "engineer",
+      "location": "India",
+      "verified": true
+    },
+    {
+      "name": "JPMorgan Chase",
+      "type": "oracle_fusion",
+      "host": "jpmc.fa.oraclecloud.com",
+      "siteNumber": "CX_1001",
+      "keyword": "software+engineer",
+      "location": "India",
+      "verified": true
+    },
+    {
+      "name": "Honeywell",
+      "type": "oracle_fusion",
+      "host": "ibqbjb.fa.ocs.oraclecloud.com",
+      "siteNumber": "CX_1",
+      "keyword": "software",
+      "location": "India",
+      "verified": true
+    },
+    {
+      "name": "Intel",
+      "type": "workday",
+      "tenant": "intel",
+      "wdHost": "wd1",
+      "site": "External",
+      "verified": true
+    },
+    {
+      "name": "HPE",
+      "type": "workday",
+      "tenant": "hpe",
+      "wdHost": "wd5",
+      "site": "Jobsathpe",
+      "verified": true
+    },
+    {
+      "name": "Micron",
+      "type": "workday",
+      "tenant": "micron",
+      "wdHost": "wd1",
+      "site": "External",
+      "verified": true
+    },
+    {
+      "name": "Cadence",
+      "type": "workday",
+      "tenant": "cadence",
+      "wdHost": "wd1",
+      "site": "External_Careers",
+      "verified": true
+    },
+    {
+      "name": "Deutsche Bank",
+      "type": "workday",
+      "tenant": "db",
+      "wdHost": "wd3",
+      "site": "DBWebsite",
+      "verified": true
+    },
+    {
+      "name": "LSEG",
+      "type": "workday",
+      "tenant": "lseg",
+      "wdHost": "wd3",
+      "site": "Careers",
+      "verified": true
+    },
+    {
+      "name": "Target",
+      "type": "workday",
+      "tenant": "target",
+      "wdHost": "wd5",
+      "site": "targetcareers",
+      "verified": true
+    },
+    {
+      "name": "Wells Fargo",
+      "type": "workday",
+      "tenant": "wf",
+      "wdHost": "wd1",
+      "site": "WellsFargoJobs",
+      "verified": true
+    },
+    {
+      "name": "Equinix",
+      "type": "workday",
+      "tenant": "equinix",
+      "wdHost": "wd1",
+      "site": "External",
+      "verified": true
+    },
+    {
+      "name": "Accenture",
+      "type": "workday",
+      "tenant": "accenture",
+      "wdHost": "wd103",
+      "site": "AccentureCareers",
+      "search": "software engineer India",
+      "verified": true
+    },
+    {
+      "name": "Nagarro",
+      "type": "smartrecruiters",
+      "company": "Nagarro1",
+      "verified": true
+    },
+    {
+      "name": "Bosch",
+      "type": "smartrecruiters",
+      "company": "BoschGroup",
+      "verified": true
+    },
+    {
+      "name": "LinkedIn",
+      "type": "smartrecruiters",
+      "company": "LinkedIn3",
+      "verified": true
+    },
+    {
+      "name": "InMobi",
+      "type": "greenhouse",
+      "token": "inmobi",
+      "verified": true
+    },
+    {
+      "name": "HighRadius",
+      "type": "greenhouse",
+      "token": "highradius",
+      "verified": true
+    },
+    {
+      "name": "Pure Storage",
+      "type": "greenhouse",
+      "token": "purestorage",
+      "verified": true
+    },
+    {
+      "name": "Toast",
+      "type": "greenhouse",
+      "token": "toast",
+      "verified": true
+    },
+    {
+      "name": "Roblox",
+      "type": "greenhouse",
+      "token": "roblox",
+      "verified": true
+    },
+    {
+      "name": "Coupang",
+      "type": "greenhouse",
+      "token": "coupang",
+      "verified": true
+    },
+    {
+      "name": "Smartsheet",
+      "type": "greenhouse",
+      "token": "smartsheet",
+      "verified": true
+    },
+    {
+      "name": "New Relic",
+      "type": "greenhouse",
+      "token": "newrelic",
+      "verified": true
+    },
+    {
+      "name": "Commvault",
+      "type": "greenhouse",
+      "token": "commvault",
+      "verified": true
+    },
+    {
+      "name": "HackerRank",
+      "type": "greenhouse",
+      "token": "hackerrank",
+      "verified": true
+    },
+    {
+      "name": "Mindtickle",
+      "type": "lever",
+      "token": "mindtickle",
+      "verified": true
     }
   ]
 }
