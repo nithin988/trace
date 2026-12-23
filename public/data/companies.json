@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T10:58:54.895422+00:00",
+  "generated_at": "2026-12-23T10:10:09.003113+00:00",
   "tracked": [
     {
       "name": "Affirm",
@@ -18,12 +18,20 @@
       "url": "https://www.amazon.jobs/en/search?base_query=software+development+engineer&loc_query=India"
     },
     {
+      "name": "American Express",
+      "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions"
+    },
+    {
       "name": "Anthropic",
       "url": "https://job-boards.greenhouse.io/anthropic"
     },
     {
       "name": "Asana",
       "url": "https://job-boards.greenhouse.io/asana"
+    },
+    {
+      "name": "Bosch",
+      "url": "https://jobs.smartrecruiters.com/BoschGroup"
     },
     {
       "name": "Brex",
@@ -40,6 +48,14 @@
     {
       "name": "Coinbase",
       "url": "https://job-boards.greenhouse.io/coinbase"
+    },
+    {
+      "name": "Commvault",
+      "url": "https://job-boards.greenhouse.io/commvault"
+    },
+    {
+      "name": "Coupang",
+      "url": "https://job-boards.greenhouse.io/coupang"
     },
     {
       "name": "Databricks",
@@ -78,6 +94,10 @@
       "url": "https://job-boards.greenhouse.io/gitlab"
     },
     {
+      "name": "Goldman Sachs",
+      "url": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/requisitions"
+    },
+    {
       "name": "Groww",
       "url": "https://job-boards.greenhouse.io/groww"
     },
@@ -86,8 +106,32 @@
       "url": "https://job-boards.greenhouse.io/gusto"
     },
     {
+      "name": "HackerRank",
+      "url": "https://job-boards.greenhouse.io/hackerrank"
+    },
+    {
+      "name": "HighRadius",
+      "url": "https://job-boards.greenhouse.io/highradius"
+    },
+    {
+      "name": "Honeywell",
+      "url": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions"
+    },
+    {
+      "name": "InMobi",
+      "url": "https://job-boards.greenhouse.io/inmobi"
+    },
+    {
       "name": "Instacart",
       "url": "https://job-boards.greenhouse.io/instacart"
+    },
+    {
+      "name": "JPMorgan Chase",
+      "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://jobs.smartrecruiters.com/LinkedIn3"
     },
     {
       "name": "Lyft",
@@ -98,8 +142,20 @@
       "url": "https://jobs.lever.co/meesho"
     },
     {
+      "name": "Mindtickle",
+      "url": "https://jobs.lever.co/mindtickle"
+    },
+    {
       "name": "MongoDB",
       "url": "https://job-boards.greenhouse.io/mongodb"
+    },
+    {
+      "name": "Nagarro",
+      "url": "https://jobs.smartrecruiters.com/Nagarro1"
+    },
+    {
+      "name": "New Relic",
+      "url": "https://job-boards.greenhouse.io/newrelic"
     },
     {
       "name": "Okta",
@@ -126,6 +182,10 @@
       "url": "https://job-boards.greenhouse.io/pinterest"
     },
     {
+      "name": "Pure Storage",
+      "url": "https://job-boards.greenhouse.io/purestorage"
+    },
+    {
       "name": "Razorpay",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited"
     },
@@ -136,6 +196,10 @@
     {
       "name": "Robinhood",
       "url": "https://job-boards.greenhouse.io/robinhood"
+    },
+    {
+      "name": "Roblox",
+      "url": "https://job-boards.greenhouse.io/roblox"
     },
     {
       "name": "Rubrik",
@@ -154,12 +218,24 @@
       "url": "https://job-boards.greenhouse.io/scaleai"
     },
     {
+      "name": "Smartsheet",
+      "url": "https://job-boards.greenhouse.io/smartsheet"
+    },
+    {
       "name": "Stripe",
       "url": "https://job-boards.greenhouse.io/stripe"
     },
     {
       "name": "Sumo Logic",
       "url": "https://job-boards.greenhouse.io/sumologic"
+    },
+    {
+      "name": "Target",
+      "url": "https://target.wd5.myworkdayjobs.com/targetcareers"
+    },
+    {
+      "name": "Toast",
+      "url": "https://job-boards.greenhouse.io/toast"
     },
     {
       "name": "Twilio",
@@ -180,6 +256,10 @@
   ],
   "manual": [
     {
+      "name": "Accenture",
+      "url": "https://www.google.com/search?q=Accenture%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Adobe",
       "url": "https://www.google.com/search?q=Adobe%20careers%20software%20engineer%20India"
     },
@@ -192,8 +272,20 @@
       "url": "https://www.google.com/search?q=Atlassian%20careers%20software%20engineer%20India"
     },
     {
+      "name": "Cadence",
+      "url": "https://www.google.com/search?q=Cadence%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Cisco",
       "url": "https://www.google.com/search?q=Cisco%20careers%20software%20engineer%20India"
+    },
+    {
+      "name": "Deutsche Bank",
+      "url": "https://www.google.com/search?q=Deutsche%20Bank%20careers%20software%20engineer%20India"
+    },
+    {
+      "name": "Equinix",
+      "url": "https://www.google.com/search?q=Equinix%20careers%20software%20engineer%20India"
     },
     {
       "name": "Flipkart",
@@ -208,12 +300,28 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results?target_level=EARLY&location=India"
     },
     {
+      "name": "HPE",
+      "url": "https://www.google.com/search?q=HPE%20careers%20software%20engineer%20India"
+    },
+    {
+      "name": "Intel",
+      "url": "https://www.google.com/search?q=Intel%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Intuit",
       "url": "https://jobs.intuit.com/search-jobs/India"
     },
     {
+      "name": "LSEG",
+      "url": "https://www.google.com/search?q=LSEG%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Mastercard",
       "url": "https://www.google.com/search?q=Mastercard%20careers%20software%20engineer%20India"
+    },
+    {
+      "name": "Micron",
+      "url": "https://www.google.com/search?q=Micron%20careers%20software%20engineer%20India"
     },
     {
       "name": "Microsoft",
@@ -222,6 +330,10 @@
     {
       "name": "Nvidia",
       "url": "https://www.google.com/search?q=Nvidia%20careers%20software%20engineer%20India"
+    },
+    {
+      "name": "PayPal",
+      "url": "https://www.google.com/search?q=PayPal%20careers%20software%20engineer%20India"
     },
     {
       "name": "PhonePe",
@@ -253,7 +365,11 @@
     },
     {
       "name": "Visa",
-      "url": "https://usa.visa.com/careers.html"
+      "url": "https://www.google.com/search?q=Visa%20careers%20software%20engineer%20India"
+    },
+    {
+      "name": "Wells Fargo",
+      "url": "https://www.google.com/search?q=Wells%20Fargo%20careers%20software%20engineer%20India"
     }
   ]
 }
