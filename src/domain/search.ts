@@ -15,7 +15,7 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Short terms (sre, ml, sde) must match whole words; longer ones match anywhere ("react" in "reactjs"). */
 const has = (title: string, term: string) => (term.length <= 3 ? new RegExp(`(^|[^a-z0-9])${esc(term)}([^a-z0-9]|$)`, "i").test(title) : title.toLowerCase().includes(term));
 
-const SENIOR = /\b(senior|sr\.?|(?<!technical\s)staff|principal|lead|architect|manager|director|head\s+of|vp|distinguished|fellow)\b/i;
+const SENIOR = /\b(senior|sr\.?|(?<!technical\s)staff|principal|lead|architect|manager|director|head\s+of|vp|vice\s+president|distinguished|fellow)\b/i;
 const ENTRY = /\b(new\s*grad(uate)?|graduate|university|entry[- ]?level|junior|jr\.?|trainee|associate|early[- ]?career|campus|fresher|apprentice)\b/i;
 const L1 = /(engineer|developer|sde|swe|programmer)\s*[-,]?\s*(i|1)\b/i;
 const L2UP = /(engineer|developer|sde|swe|programmer)\s*[-,]?\s*(ii|iii|iv|v|[2-9])\b/i;

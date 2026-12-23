@@ -85,7 +85,7 @@ ROLE_FAMILY_INCLUDE = re.compile(
 # looking for Staff/Principal/Manager-track postings.
 SENIORITY_EXCLUDE = re.compile(
     r"\b(senior|sr\.?|staff|principal|lead|manager|director|architect|"
-    r"intermediate|intern(ship)?|vp|head\s*of)\b",
+    r"intermediate|intern(ship)?|vp|vice\s*president|head\s*of)\b",
     re.IGNORECASE,
 )
 
@@ -266,7 +266,8 @@ def fetch_workday(cfg):
     out = []
     offset = 0
     page_size = 20
-    max_pages = 15  # safety cap
+    max_pages = 6  # with India in the search text, the India roles come first
+    time.sleep(12)  # one shared rate limit covers every Workday tenant: leave a gap between companies
     for _ in range(max_pages):
         body = {
             "limit": page_size,
@@ -291,7 +292,7 @@ def fetch_workday(cfg):
         offset += page_size
         if offset >= data.get("total", 0):
             break
-        time.sleep(0.6)  # stay under the tenant rate limit
+        time.sleep(2.5)  # stay under the shared rate limit
     return out
 
 
