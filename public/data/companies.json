@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:10:09.003113+00:00",
+  "generated_at": "2026-12-23T10:34:26.507047+00:00",
   "tracked": [
     {
       "name": "Affirm",
@@ -28,10 +28,6 @@
     {
       "name": "Asana",
       "url": "https://job-boards.greenhouse.io/asana"
-    },
-    {
-      "name": "Bosch",
-      "url": "https://jobs.smartrecruiters.com/BoschGroup"
     },
     {
       "name": "Brex",
@@ -230,10 +226,6 @@
       "url": "https://job-boards.greenhouse.io/sumologic"
     },
     {
-      "name": "Target",
-      "url": "https://target.wd5.myworkdayjobs.com/targetcareers"
-    },
-    {
       "name": "Toast",
       "url": "https://job-boards.greenhouse.io/toast"
     },
@@ -358,6 +350,10 @@
     {
       "name": "Swiggy",
       "url": "https://careers.swiggy.com/#/jobs"
+    },
+    {
+      "name": "Target",
+      "url": "https://www.google.com/search?q=Target%20careers%20software%20engineer%20India"
     },
     {
       "name": "Uber",
