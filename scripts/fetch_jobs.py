@@ -120,29 +120,21 @@ YEARS_IN_TEXT = re.compile(r"(\d+)\+?\s*(?:-\s*\d+\s*)?\s*years?", re.IGNORECASE
 
 
 def min_years_required(text: str):
-    # Amazon's basic_qualifications always leads with the headline experience
-    # bar (e.g. "3+ years of non-internship professional software development
-    # experience") and only THEN lists secondary bullets that often cite a
-    # smaller number for one sub-skill (e.g. "1+ years of Object Oriented
-    # Design"). Taking the min across every bullet was wrong - it let a
-    # posting that actually demands 3+ years slip through because a later,
-    # unrelated bullet happened to say "1+ years" for something narrower. The
-    # first number mentioned is reliably the real, overall experience floor.
+    """Amazon basic qualifications are all mandatory, so the floor is the highest number of years any
+    line asks for ("1+ years of automation" plus "2+ years of testing" means 2)."""
     if not text:
         return None
-    match = YEARS_IN_TEXT.search(text)
-    return int(match.group(1)) if match else None
+    found = [int(m.group(1)) for m in YEARS_IN_TEXT.finditer(text)]
+    return max(found) if found else None
 
 
-# Any employer's posting text: the first "N years ... experience" (or "experience ... N years") is
-# taken as the floor. A range like "0-2 years" or "1-3 years" counts its lower end, which is what
-# someone with that much experience needs to clear. Returns None when the text names no number.
-_YEARS_NEAR_EXPERIENCE = re.compile(
-    r"(\d{1,2})\s*(?:\+|(?:-|\u2013|to)\s*\d{1,2}\+?)?\s*(?:\+\s*)?years?[^.\n]{0,60}?experience"
-    r"|experience[^.\n]{0,60}?(\d{1,2})\s*(?:\+|(?:-|\u2013|to)\s*\d{1,2}\+?)?\s*(?:\+\s*)?years?",
-    re.IGNORECASE,
-)
-_FRESHER_TEXT = re.compile(r"\b(freshers?|fresh\s*graduates?|new\s*grads?|no\s+(prior\s+)?(work\s+)?experience)\b", re.IGNORECASE)
+def required_line(text: str, years):
+    """The basic-qualification line that sets that floor."""
+    for line in (text or "").split("\n"):
+        m = YEARS_IN_TEXT.search(line)
+        if m and int(m.group(1)) == years:
+            return line.strip().lstrip("-\u2022* ")[:170]
+    return ""
 
 
 # Wordings that state a floor without the word "experience" beside them: "4+ years running production
@@ -454,7 +446,8 @@ def fetch_amazon(cfg):
                         "location": f"{city}, {country}",
                         "url": "https://www.amazon.jobs" + j.get("job_path", ""),
                         "min_years": min_years_required(j.get("basic_qualifications", "")),
-                        "experience": posting_experience(clean_text(j.get("basic_qualifications", "")))[1],
+                        "experience": required_line(clean_text(j.get("basic_qualifications", "")),
+                                                    min_years_required(j.get("basic_qualifications", ""))),
                         "description": clean_text("\n".join(filter(None, [
                             j.get("description", ""),
                             "Basic qualifications:\n" + (j.get("basic_qualifications") or ""),
