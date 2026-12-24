@@ -81,3 +81,11 @@ describe("experience floor and titles", () => {
     expect(titleLevel("Staff Software Engineer")).toBe("senior");
   });
 });
+
+describe("curated roles and the experience floor", () => {
+  const job = (id: string, min_years?: number): Job => ({ id: `nithin::X::${id}`, company: "X", title: "Associate Software Engineer", location: "India", url: "u", first_seen: "", is_new: false, ...(min_years === undefined ? {} : { min_years }) } as Job);
+  it("drops a curated role that asks for more than the search allows", () => {
+    const s = { keywords: "engineer", exclude: "", level: "early" as const, locations: "" };
+    expect(mergeOpenings([job("a", 3), job("b", 1), job("c")], [], s).map((j) => j.id)).toEqual(["nithin::X::b", "nithin::X::c"]);
+  });
+});

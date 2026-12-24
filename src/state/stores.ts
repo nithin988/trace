@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ProfileSchema, TailorResultSchema, emptyProfile } from "@/domain/schemas";
+import type { Status } from "@/domain/status";
 import { createStore } from "./createStore";
 
 export const profileStore = createStore("profile", ProfileSchema, emptyProfile);
@@ -10,8 +11,8 @@ export const SettingsSchema = z.object({
   keys: z.string().default(""),
   /** Discovered from the key at first use; never typed by hand. */
   model: z.string().default(""),
-  /** Tailor new openings in the background as soon as the list loads. */
-  auto: z.boolean().default(true),
+  /** Tailor new openings in the background as soon as the list loads. Off unless switched on. */
+  autoTailor: z.boolean().default(false),
   /** Appearance. Applied as attributes on <html>; see the token block in app.css. */
   theme: z.enum(["system", "light", "dark"]).default("light"),
   tone: z.enum(["default", "neutral", "deep"]).default("default"),
@@ -34,6 +35,13 @@ export function deleteResult(key: string) { resultsStore.set((prev) => { const n
 
 // ---------- lightweight tracking ----------
 export const appliedStore = createStore("applied", z.record(z.string(), z.string()), () => ({}));
+/** Stage after applying, "not interested", and private notes, per job id. */
+export const trackStore = createStore("track", z.record(z.string(), z.object({ status: z.enum(["interview", "rejected", "skip"]).optional(), note: z.string().optional() })), () => ({}));
+export function setStatus(id: string, status: Status) {
+  const today = new Date().toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  appliedStore.set((p) => { const n = { ...p }; if (status === "todo" || status === "skip") delete n[id]; else n[id] ??= today; return n; });
+  trackStore.set((p) => ({ ...p, [id]: { ...p[id], status: status === "todo" || status === "applied" ? undefined : status } }));
+}
 export const pinsStore = createStore("pins", z.array(z.string()), () => []);
 export const visitsStore = createStore("visits", z.record(z.string(), z.string()), () => ({}));
 export const customCompaniesStore = createStore("customCompanies", z.array(z.object({ name: z.string(), url: z.string(), cat: z.string() })), () => []);

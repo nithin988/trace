@@ -71,5 +71,6 @@ export function mergeOpenings(curated: Job[], pool: Job[], s: Search): Job[] {
   const found = filterPool(pool, s);
   if (s.level !== "entry" && s.level !== "early") return found;
   const have = new Set(curated.map((j) => rawId(j.id)));
-  return [...curated, ...found.filter((j) => !have.has(rawId(j.id)))];
+  // The curated feed was picked on titles; a stated floor above about 1.5 years still rules a role out.
+  return [...curated.filter((j) => j.min_years == null || j.min_years <= 1), ...found.filter((j) => !have.has(rawId(j.id)))];
 }

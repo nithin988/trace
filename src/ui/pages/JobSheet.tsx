@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { Sheet } from "@/ui/components/Sheet";
@@ -7,6 +7,8 @@ import { toast } from "@/ui/components/Toast";
 import { useStore } from "@/state/createStore";
 import { appliedStore } from "@/state/stores";
 import { TailorPanel } from "@/ui/tailor/TailorPanel";
+import { Experience } from "@/ui/openings/JobCard";
+import { clearRun, runWanted } from "@/ui/openings/runRequest";
 import type { OpeningsContext } from "./OpeningsPage";
 
 /** A listed opening, presented as a sheet over the list. The URL is /openings/:jobId, so Back closes it. */
@@ -18,6 +20,8 @@ export function JobSheet() {
   const loc = useLocation();
   const applied = useStore(appliedStore);
   const job = jobs.find((j) => j.id === id);
+  const [runNow] = useState(() => runWanted(id));
+  useEffect(() => { clearRun(); }, []);
 
   const close = useCallback(() => { if (loc.key === "default") nav("/openings", { replace: true }); else nav(-1); }, [loc.key, nav]);
   if (!job) {
@@ -33,11 +37,12 @@ export function JobSheet() {
   return (
     <Sheet title={job.company} onDismiss={close}>
       <div className="jobhead"><Monogram name={job.company} /><div><div className="t">{job.title}</div><div className="m">{job.location}{job.first_seen ? ` · seen ${job.first_seen}` : ""}</div></div></div>
+      <Experience job={job} />
       <div className="actions">
         <a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer">Apply <ExternalLink size={14} strokeWidth={1.7} aria-hidden="true" /></a>
         <button className="btn" onClick={toggleApplied}>{done ? `Applied ${done} · Undo` : "Mark applied"}</button>
       </div>
-      <TailorPanel resultKey={job.id} autoRun defaults={{ company: job.company, role: job.title, url: job.url, jd: job.description }} />
+      <TailorPanel resultKey={job.id} autoRun={runNow} defaults={{ company: job.company, role: job.title, url: job.url, jd: job.description }} />
     </Sheet>
   );
 }

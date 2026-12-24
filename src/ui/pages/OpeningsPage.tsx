@@ -1,19 +1,23 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { TraceLoader } from "@/ui/brand/TraceIntro";
 import { Outlet, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import type { Job } from "@/domain/schemas";
 import { useJobs } from "@/ui/hooks/useJobs";
 import { useStore } from "@/state/createStore";
-import { apiKeys, appliedStore, profileStore, resultsStore, settingsStore } from "@/state/stores";
+import { apiKeys, appliedStore, profileStore, resultsStore, settingsStore, trackStore } from "@/state/stores";
+import { statusOf, wasSent } from "@/domain/status";
+import { JobCard } from "@/ui/openings/JobCard";
+import { requestRun } from "@/ui/openings/runRequest";
 import { mergeOpenings, searchActive } from "@/domain/search";
 import { DEFAULT_SEARCH } from "@/domain/starter";
 import { canTailor, outdatedJobs, pendingJobs, tailorBatch } from "@/services/batchTailor";
 import { Segmented } from "@/ui/components/Segmented";
-import { Chevron, Empty, LargeTitle, Monogram, Pill } from "@/ui/components/primitives";
+import { Chevron, Empty, LargeTitle, Monogram } from "@/ui/components/primitives";
 import { toast } from "@/ui/components/Toast";
 
-type Tab = "open" | "new" | "applied";
+type Tab = "open" | "new" | "applied" | "hidden";
+const PAGE = 30;
 export interface OpeningsContext { jobs: Job[]; loading: boolean }
 
 export function OpeningsPage() {
@@ -24,17 +28,23 @@ export function OpeningsPage() {
   const { feed, pool, tracked, error, loading, refresh } = useJobs(searching);
   const applied = useStore(appliedStore);
   const results = useStore(resultsStore);
+  const tracks = useStore(trackStore);
   const [tab, setTab] = useState<Tab>("open");
   const [q, setQ] = useState("");
   const [company, setCompany] = useState("");
   const [batch, setBatch] = useState<{ done: number; total: number } | null>(null);
 
   const jobs = useMemo(() => mergeOpenings(feed?.jobs ?? [], pool?.jobs ?? [], search), [feed, pool, search]);
-  const [shown, setShown] = useState(120);
+  const [shown, setShown] = useState(PAGE);
   const companies = useMemo(() => [...new Set(jobs.map((j) => j.company))].sort(), [jobs]);
-  const list = jobs.filter((j) =>
-    (!company || j.company === company) && (!q || `${j.title} ${j.company}`.toLowerCase().includes(q.toLowerCase())) &&
-    (tab === "applied" ? applied[j.id] : tab === "new" ? j.is_new && !applied[j.id] : !applied[j.id]));
+  const status = (j: Job) => statusOf(applied[j.id], tracks[j.id]);
+  const hidden = jobs.filter((j) => status(j) === "skip").length;
+  const list = jobs.filter((j) => {
+    if (company && j.company !== company) return false;
+    if (q && !`${j.title} ${j.company}`.toLowerCase().includes(q.toLowerCase())) return false;
+    const s = status(j);
+    return tab === "applied" ? wasSent(s) : tab === "hidden" ? s === "skip" : s === "todo" && (tab !== "new" || j.is_new);
+  });
   const skipped = (pool?.errors ?? feed?.errors ?? []).map((e) => e.split(":")[0]!.trim()).filter(Boolean);
   const tailoredCount = Object.keys(results).filter((k) => !k.startsWith("ext:")).length;
   const gen = feed ? new Date(feed.generated_at) : null;
@@ -52,32 +62,15 @@ export function OpeningsPage() {
   }
   const autoKey = useRef("");
   useEffect(() => {
-    if (!settings.auto || jobs.length === 0 || !feed || autoKey.current === feed.generated_at) return;
+    if (!settings.autoTailor || jobs.length === 0 || !feed || autoKey.current === feed.generated_at) return;
     autoKey.current = feed.generated_at;
     void runBatch(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per feed load
-  }, [feed, settings.auto, settings.keys]);
+  }, [feed, settings.autoTailor, settings.keys]);
 
-  let i = 0;
-  const visible = list.slice(0, shown);
-  const group = (title: string, l: Job[]) => l.length === 0 ? null : (
-    <>
-      <h2 className="sec">{title}<span className="count">{l.length}</span></h2>
-      <div className="group">
-        {l.map((j) => {
-          const r = results[j.id];
-          return (
-            <button key={j.id} className={`item rise${applied[j.id] ? " done" : ""}`} style={{ "--i": i++ } as React.CSSProperties} onClick={() => nav(`/openings/${encodeURIComponent(j.id)}`)}>
-              <Monogram name={j.company} />
-              <div><div className="t">{j.title}</div>
-                <div className="m"><span>{j.company}</span><span>{j.location}</span>{j.min_years != null && <span>{j.min_years === 0 ? "No experience needed" : `Asks ${j.min_years}+ yr`}</span>}{j.is_new && <Pill tone="new">New</Pill>}{applied[j.id] && <Pill>Applied {applied[j.id]}</Pill>}</div></div>
-              <span className="end">{r && <Pill tone={r.coverage.score >= 70 ? "new" : "warn"}>Tailored {r.coverage.score}</Pill>}<Chevron /></span>
-            </button>
-          );
-        })}
-      </div>
-    </>
-  );
+  const rank = (j: Job) => (j.is_new ? 0 : 2) + (j.min_years != null ? 0 : 1);
+  const visible = [...list].sort((a, b) => rank(a) - rank(b) || a.company.localeCompare(b.company)).slice(0, shown);
+  const open = (j: Job, run = false) => { if (run) requestRun(j.id); nav(`/openings/${encodeURIComponent(j.id)}`); };
 
   return (
     <>
@@ -94,7 +87,7 @@ export function OpeningsPage() {
         <select className="field" aria-label="Company" style={{ flex: "none", width: "auto" }} value={company} onChange={(e) => setCompany(e.target.value)}>
           <option value="">All companies</option>{companies.map((c) => <option key={c}>{c}</option>)}
         </select>
-        <Segmented<Tab> label="Show" value={tab} onChange={setTab} options={[{ value: "open", label: "To apply" }, { value: "new", label: "New" }, { value: "applied", label: "Applied" }]} />
+        <Segmented<Tab> label="Show" value={tab} onChange={setTab} options={[{ value: "open", label: "To apply" }, { value: "new", label: "New" }, { value: "applied", label: "Applied" }, ...(hidden || tab === "hidden" ? [{ value: "hidden" as const, label: "Hidden" }] : [])]} />
         <button className="btn sm" onClick={() => refresh().then(() => toast("Up to date."))}>Refresh</button>
         {stale.length > 0 && <button className="btn sm" disabled={!!batch} onClick={() => runBatch(true, true)} title="These resumes were written by an older version of trace">{batch ? `Updating ${batch.done + 1} of ${batch.total}` : `Update ${stale.length} older ${stale.length === 1 ? "resume" : "resumes"}`}</button>}
         {todo.length > 0 && <button className="btn sm primary" disabled={!!batch} onClick={() => runBatch(true)}>{batch ? `Tailoring ${batch.done + 1} of ${batch.total}` : `Tailor ${Math.min(todo.length, 12)} new`}</button>}
@@ -102,12 +95,11 @@ export function OpeningsPage() {
 
       {error ? <Empty>{error}</Empty>
         : loading && !feed ? <TraceLoader label="Loading openings" />
-        : list.length === 0 ? <Empty>{tab === "applied" ? "Nothing marked applied yet." : tab === "new" ? "No new postings today." : jobs.length ? "No roles match." : "No open matches right now. Try the Companies tab."}</Empty>
-        : searching ? <>
-            {[...new Set(visible.map((j) => j.company))].map((c) => <Fragment key={c}>{group(c, visible.filter((j) => j.company === c))}</Fragment>)}
-            {list.length > shown && <div className="actions" style={{ justifyContent: "center", margin: "16px 0" }}><button className="btn" onClick={() => setShown((n) => n + 120)}>Show more ({list.length - shown} left)</button></div>}
-          </>
-        : <>{group("Other companies", list.filter((j) => j.company !== "Amazon"))}{group("Amazon", list.filter((j) => j.company === "Amazon"))}</>}
+        : list.length === 0 ? <Empty>{tab === "applied" ? "Nothing marked applied yet." : tab === "hidden" ? "Nothing hidden." : tab === "new" ? "No new postings today." : jobs.length ? "No roles match." : "No open matches right now. Try the Companies tab."}</Empty>
+        : <>
+            <div className="cards">{visible.map((j, i) => <JobCard key={j.id} index={Math.min(i, 8)} job={j} result={results[j.id]} onOpen={() => open(j)} onTailor={() => open(j, true)} />)}</div>
+            {list.length > shown && <div className="actions" style={{ justifyContent: "center", margin: "16px 0" }}><button className="btn" onClick={() => setShown((n) => n + PAGE)}>Show more ({list.length - shown} left)</button></div>}
+          </>}
 
       {skipped.length > 0 && <>
         <h2 className="sec">Not scanned this run</h2>

@@ -55,8 +55,10 @@ export const JobSchema = z.object({
   id: z.string(), company: z.string(), title: z.string(), location: z.string().default(""),
   url: z.string(), first_seen: z.string().default(""), is_new: z.boolean().default(false),
   description: z.string().default(""),
-  /** Experience floor the employer states (Amazon only). More reliable than the title. */
+  /** Experience floor read from the posting. More reliable than the title. */
   min_years: z.number().nullish(),
+  /** The line of the posting that states it. */
+  experience: z.string().nullish(),
 });
 export const JobsFeedSchema = z.object({
   label: z.string().default(""), generated_at: z.string(), total: z.number().default(0),

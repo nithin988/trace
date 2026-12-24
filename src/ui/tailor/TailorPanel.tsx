@@ -20,7 +20,7 @@ interface Props {
   /** Fixed key for a listed job; omit for outside postings (a key is minted on first run). */
   resultKey?: string;
   defaults?: Partial<TailorDefaults & { jd: string }>;
-  /** Start tailoring as soon as the panel opens, when the posting text is already known. */
+  /** Tailor as soon as the panel opens: the person pressed Tailor or Re-tailor on the card. */
   autoRun?: boolean;
   /** Outside postings let the user type company, role and link. */
   external?: boolean;
@@ -70,7 +70,7 @@ export function TailorPanel({ resultKey, defaults, autoRun, external, onKey }: P
 
   const started = useRef(false);
   useEffect(() => {
-    if (!autoRun || started.current || result || !jd.trim() || noKey || noProfile) return;
+    if (!autoRun || started.current || (!jd.trim() && !m.url) || noKey || noProfile) return;
     started.current = true;
     void run(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once on open
@@ -102,7 +102,7 @@ export function TailorPanel({ resultKey, defaults, autoRun, external, onKey }: P
       <div className={`split2${external ? " ext" : ""}`}>
       <div className="col">
       <section className="panel">
-        {!result && <><h2>{external ? "Outside opening" : "Tailor for this job"}</h2><p className="sub">{external ? "Paste the description or a link. Gemini works out what they want, then rewrites your real experience to match." : defaults?.jd ? "The posting was read during the daily scan. Your resume is tailored to it automatically." : "This posting had no readable description. Paste it for the best result, or leave it empty and Gemini will try the link."}</p></>}
+        {!result && <><h2>{external ? "Outside opening" : "Tailor for this job"}</h2><p className="sub">{external ? "Paste the description or a link. Gemini works out what they want, then rewrites your real experience to match." : defaults?.jd ? "The posting was read during the daily scan. Press Tailor resume to write a version for this role." : "This posting had no readable description. Paste it for the best result, or leave it empty and Gemini will try the link."}</p></>}
         <div className="stack" style={{ gap: 12 }}>
           {external && <>
             <label className="f">Job link<input className="field" type="url" placeholder="https://..." value={meta.url} onChange={(e) => setMeta({ ...meta, url: e.target.value })} /></label>
@@ -117,7 +117,7 @@ export function TailorPanel({ resultKey, defaults, autoRun, external, onKey }: P
               <label className="f">Steer it <span className="h">optional</span><input className="field" placeholder="e.g. lead with the cloud cost work" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
             </div>
           </details>
-          <button className="btn primary wide" disabled={busy} onClick={() => run(false)}>{result ? "Regenerate" : autoRun && defaults?.jd && !noKey && !noProfile ? "Tailor again" : "Tailor resume"}</button>
+          <button className="btn primary wide" disabled={busy} onClick={() => run(false)}>{result ? "Re-tailor" : "Tailor resume"}</button>
         </div>
       </section>
       </div>
