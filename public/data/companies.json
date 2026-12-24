@@ -1,10 +1,6 @@
 {
-  "generated_at": "2026-12-23T11:16:23.584100+00:00",
+  "generated_at": "2026-12-24T11:21:32.062073+00:00",
   "tracked": [
-    {
-      "name": "Adobe",
-      "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced"
-    },
     {
       "name": "Affirm",
       "url": "https://job-boards.greenhouse.io/affirm"
@@ -40,10 +36,6 @@
     {
       "name": "CRED",
       "url": "https://jobs.lever.co/cred"
-    },
-    {
-      "name": "Cisco",
-      "url": "https://cisco.wd5.myworkdayjobs.com/Cisco_Careers"
     },
     {
       "name": "Cloudflare",
@@ -110,10 +102,6 @@
       "url": "https://job-boards.greenhouse.io/gusto"
     },
     {
-      "name": "HPE",
-      "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe"
-    },
-    {
       "name": "HackerRank",
       "url": "https://job-boards.greenhouse.io/hackerrank"
     },
@@ -132,10 +120,6 @@
     {
       "name": "Instacart",
       "url": "https://job-boards.greenhouse.io/instacart"
-    },
-    {
-      "name": "JPMorgan Chase",
-      "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions"
     },
     {
       "name": "LinkedIn",
@@ -164,10 +148,6 @@
     {
       "name": "New Relic",
       "url": "https://job-boards.greenhouse.io/newrelic"
-    },
-    {
-      "name": "Nvidia",
-      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
     },
     {
       "name": "Okta",
@@ -242,10 +222,6 @@
       "url": "https://job-boards.greenhouse.io/sumologic"
     },
     {
-      "name": "Target",
-      "url": "https://target.wd5.myworkdayjobs.com/targetcareers"
-    },
-    {
       "name": "Toast",
       "url": "https://job-boards.greenhouse.io/toast"
     },
@@ -256,10 +232,6 @@
     {
       "name": "Vercel",
       "url": "https://job-boards.greenhouse.io/vercel"
-    },
-    {
-      "name": "Visa",
-      "url": "https://visa.wd5.myworkdayjobs.com/Visa"
     },
     {
       "name": "Zeta",
@@ -276,6 +248,10 @@
       "url": "https://www.google.com/search?q=Accenture%20careers%20software%20engineer%20India"
     },
     {
+      "name": "Adobe",
+      "url": "https://www.google.com/search?q=Adobe%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Apple",
       "url": "https://jobs.apple.com/en-in/search?location=india-INDC"
     },
@@ -286,6 +262,10 @@
     {
       "name": "Cadence",
       "url": "https://www.google.com/search?q=Cadence%20careers%20software%20engineer%20India"
+    },
+    {
+      "name": "Cisco",
+      "url": "https://www.google.com/search?q=Cisco%20careers%20software%20engineer%20India"
     },
     {
       "name": "Deutsche Bank",
@@ -308,12 +288,20 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results?target_level=EARLY&location=India"
     },
     {
+      "name": "HPE",
+      "url": "https://www.google.com/search?q=HPE%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Intel",
       "url": "https://www.google.com/search?q=Intel%20careers%20software%20engineer%20India"
     },
     {
       "name": "Intuit",
       "url": "https://jobs.intuit.com/search-jobs/India"
+    },
+    {
+      "name": "JPMorgan Chase",
+      "url": "https://www.google.com/search?q=JPMorgan%20Chase%20careers%20software%20engineer%20India"
     },
     {
       "name": "LSEG",
@@ -330,6 +318,10 @@
     {
       "name": "Microsoft",
       "url": "https://jobs.careers.microsoft.com/global/en/search?q=Software%20Engineer&lc=India"
+    },
+    {
+      "name": "Nvidia",
+      "url": "https://www.google.com/search?q=Nvidia%20careers%20software%20engineer%20India"
     },
     {
       "name": "PayPal",
@@ -360,8 +352,16 @@
       "url": "https://careers.swiggy.com/#/jobs"
     },
     {
+      "name": "Target",
+      "url": "https://www.google.com/search?q=Target%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Uber",
       "url": "https://www.uber.com/us/en/careers/list/?location=IND&query=Software%20Engineer"
+    },
+    {
+      "name": "Visa",
+      "url": "https://www.google.com/search?q=Visa%20careers%20software%20engineer%20India"
     },
     {
       "name": "Wells Fargo",
