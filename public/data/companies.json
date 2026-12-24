@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:21:32.062073+00:00",
+  "generated_at": "2026-12-24T12:30:52.009717+00:00",
   "tracked": [
     {
       "name": "Affirm",
@@ -78,6 +78,10 @@
       "url": "https://job-boards.greenhouse.io/elastic"
     },
     {
+      "name": "Equinix",
+      "url": "https://equinix.wd1.myworkdayjobs.com/External"
+    },
+    {
       "name": "Figma",
       "url": "https://job-boards.greenhouse.io/figma"
     },
@@ -120,6 +124,10 @@
     {
       "name": "Instacart",
       "url": "https://job-boards.greenhouse.io/instacart"
+    },
+    {
+      "name": "LSEG",
+      "url": "https://lseg.wd3.myworkdayjobs.com/Careers"
     },
     {
       "name": "LinkedIn",
@@ -272,10 +280,6 @@
       "url": "https://www.google.com/search?q=Deutsche%20Bank%20careers%20software%20engineer%20India"
     },
     {
-      "name": "Equinix",
-      "url": "https://www.google.com/search?q=Equinix%20careers%20software%20engineer%20India"
-    },
-    {
       "name": "Flipkart",
       "url": "https://www.flipkartcareers.com/#!/joblist"
     },
@@ -302,10 +306,6 @@
     {
       "name": "JPMorgan Chase",
       "url": "https://www.google.com/search?q=JPMorgan%20Chase%20careers%20software%20engineer%20India"
-    },
-    {
-      "name": "LSEG",
-      "url": "https://www.google.com/search?q=LSEG%20careers%20software%20engineer%20India"
     },
     {
       "name": "Mastercard",
