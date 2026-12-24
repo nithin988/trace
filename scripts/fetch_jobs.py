@@ -145,13 +145,42 @@ _YEARS_NEAR_EXPERIENCE = re.compile(
 _FRESHER_TEXT = re.compile(r"\b(freshers?|fresh\s*graduates?|new\s*grads?|no\s+(prior\s+)?(work\s+)?experience)\b", re.IGNORECASE)
 
 
-def years_from_posting(text: str):
+# Wordings that state a floor without the word "experience" beside them: "4+ years running production
+# databases", "2-4 years in backend work", "minimum of 3 years".
+_YEARS_PLAIN = re.compile(
+    r"(\d{1,2})\s*(?:\+|plus)\s*(?:years?|yrs)\b"
+    r"|(\d{1,2})\s*(?:-|\u2013|to)\s*\d{1,2}\s*(?:years?|yrs)\b"
+    r"|(?:minimum|at least)(?:\s+of)?\s+(\d{1,2})\s*(?:years?|yrs)\b",
+    re.IGNORECASE,
+)
+EXCERPT = 170
+
+
+def _excerpt(text: str, at: int) -> str:
+    """The line of the posting that holds the match, short enough to read on a card."""
+    start = text.rfind("\n", 0, at) + 1
+    end = text.find("\n", at)
+    line = text[start: end if end >= 0 else len(text)]
+    if len(line) > EXCERPT:
+        from_ = max(0, at - start - 70)
+        line = ("..." if from_ else "") + line[from_: from_ + EXCERPT].strip() + "..."
+    return line.strip().lstrip("-\u2022* ").strip()
+
+
+def posting_experience(text: str):
+    """(years, the line that says so), or (None, "") when the posting names no number."""
     if not text:
-        return None
-    m = _YEARS_NEAR_EXPERIENCE.search(text)
-    if m:
-        return int(m.group(1) or m.group(2))
-    return 0 if _FRESHER_TEXT.search(text) else None
+        return None, ""
+    found = [m for m in (_YEARS_NEAR_EXPERIENCE.search(text), _YEARS_PLAIN.search(text)) if m]
+    if found:
+        m = min(found, key=lambda x: x.start())
+        return int(next(g for g in m.groups() if g is not None)), _excerpt(text, m.start())
+    m = _FRESHER_TEXT.search(text)
+    return (0, _excerpt(text, m.start())) if m else (None, "")
+
+
+def years_from_posting(text: str):
+    return posting_experience(text)[0]
 
 
 def title_states_years_over(title: str, cap: int) -> bool:
@@ -246,7 +275,7 @@ def fetch_greenhouse(cfg):
     for j in r.json().get("jobs", []):
         location = (j.get("location") or {}).get("name", "")
         # Posting text is only read for India roles, to keep the work and the file small.
-        years = years_from_posting(clean_text(j.get("content", ""))) if INDIA.search(location) else None
+        years, line = posting_experience(clean_text(j.get("content", ""), FULL_LIMIT)) if INDIA.search(location) else (None, "")
         out.append(
             {
                 "raw_id": str(j.get("id")),
@@ -254,6 +283,7 @@ def fetch_greenhouse(cfg):
                 "location": location,
                 "url": j.get("absolute_url", ""),
                 "min_years": years,
+                "experience": line,
             }
         )
     return out
@@ -309,8 +339,8 @@ def fetch_lever(cfg):
                 "title": j.get("text", ""),
                 "location": categories.get("location", ""),
                 "url": j.get("hostedUrl", ""),
-                "min_years": years_from_posting(j.get("descriptionPlain", "") + "\n" + "\n".join(
-                    f"{x.get('text', '')}\n{clean_text(x.get('content', ''))}" for x in j.get("lists", []) or [])),
+                **dict(zip(("min_years", "experience"), posting_experience(j.get("descriptionPlain", "") + "\n" + "\n".join(
+                    f"{x.get('text', '')}\n{clean_text(x.get('content', ''), FULL_LIMIT)}" for x in j.get("lists", []) or [])))),
                 "description": clean_text(j.get("descriptionPlain", "") + "\n" + "\n".join(
                     f"{x.get('text', '')}\n{clean_text(x.get('content', ''))}" for x in j.get("lists", []) or [])),
             }
@@ -424,6 +454,7 @@ def fetch_amazon(cfg):
                         "location": f"{city}, {country}",
                         "url": "https://www.amazon.jobs" + j.get("job_path", ""),
                         "min_years": min_years_required(j.get("basic_qualifications", "")),
+                        "experience": posting_experience(clean_text(j.get("basic_qualifications", "")))[1],
                         "description": clean_text("\n".join(filter(None, [
                             j.get("description", ""),
                             "Basic qualifications:\n" + (j.get("basic_qualifications") or ""),
@@ -438,9 +469,11 @@ def fetch_amazon(cfg):
 
 
 DESC_LIMIT = 6000
+# Requirements often sit near the end of a posting, so the experience line is read from far more of it.
+FULL_LIMIT = 30000
 
 
-def clean_text(raw: str) -> str:
+def clean_text(raw: str, limit: int = DESC_LIMIT) -> str:
     """HTML (possibly entity-escaped, as Greenhouse sends it) to readable plain text."""
     t = htmllib.unescape(htmllib.unescape(raw or ""))
     t = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</h\d>|</div>", "\n", t)
@@ -448,7 +481,7 @@ def clean_text(raw: str) -> str:
     t = re.sub(r"<[^>]+>", " ", t)
     t = re.sub(r"[ \t\u00a0]+", " ", t)
     t = re.sub(r"\n\s*\n+", "\n\n", t)
-    return t.strip()[:DESC_LIMIT]
+    return t.strip()[:limit]
 
 
 def describe(cfg: dict, job: dict) -> str:
@@ -459,22 +492,22 @@ def describe(cfg: dict, job: dict) -> str:
         if ctype == "greenhouse":
             r = requests.get(f"https://boards-api.greenhouse.io/v1/boards/{cfg['token']}/jobs/{job['raw_id']}", headers=HEADERS, timeout=TIMEOUT)
             r.raise_for_status()
-            return clean_text(r.json().get("content", ""))
+            return clean_text(r.json().get("content", ""), FULL_LIMIT)
         if ctype == "workday":
             base = f"https://{cfg['tenant']}.{cfg['wdHost']}.myworkdayjobs.com"
             r = http_get(f"{base}/wday/cxs/{cfg['tenant']}/{cfg['site']}{job['raw_id']}")
-            return clean_text((r.json().get("jobPostingInfo") or {}).get("jobDescription", ""))
+            return clean_text((r.json().get("jobPostingInfo") or {}).get("jobDescription", ""), FULL_LIMIT)
         if ctype == "oracle_fusion":
             r = http_get(f"https://{cfg['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
                          f"?onlyData=true&expand=all&finder=ById;Id=%22{job['raw_id']}%22,siteNumber={cfg['siteNumber']}")
             item = (r.json().get("items") or [{}])[0]
             # requirements first, so the experience floor is the first number found
             return clean_text("\n".join(item.get(k) or "" for k in (
-                "ExternalQualificationsStr", "ExternalDescriptionStr", "ExternalResponsibilitiesStr")))
+                "ExternalQualificationsStr", "ExternalDescriptionStr", "ExternalResponsibilitiesStr")), FULL_LIMIT)
         if ctype == "smartrecruiters":
             r = http_get(f"https://api.smartrecruiters.com/v1/companies/{cfg['company']}/postings/{job['raw_id']}")
             sections = (r.json().get("jobAd") or {}).get("sections") or {}
-            return clean_text("\n".join((sections.get(k) or {}).get("text") or "" for k in ("qualifications", "jobDescription")))
+            return clean_text("\n".join((sections.get(k) or {}).get("text") or "" for k in ("qualifications", "jobDescription")), FULL_LIMIT)
     except Exception:  # noqa: BLE001 - a missing description just means the app reads the link instead
         pass
     return ""
@@ -482,6 +515,8 @@ def describe(cfg: dict, job: dict) -> str:
 
 # Titles worth one extra request to learn the experience floor.
 ENGINEERING_TITLE = re.compile(r"(engineer|developer|sde|swe|programmer|technical staff)", re.IGNORECASE)
+# Raise when the way experience is read changes, so stored answers are read again.
+CHECK_VERSION = 2
 NEEDS_DETAIL = {"workday", "oracle_fusion", "smartrecruiters"}
 
 
@@ -627,19 +662,22 @@ def main():
                      "is_new": fresh and not bootstrap and company_name in had_company}
             if j.get("min_years") is not None:
                 entry["min_years"] = j["min_years"]  # the employer states a floor; titles alone mislead
+                if j.get("experience"):
+                    entry["experience"] = j["experience"]
             elif cfg.get("type") in NEEDS_DETAIL and ENGINEERING_TITLE.search(j["title"]) and not SENIORITY_EXCLUDE.search(j["title"]):
                 old = previous.get(pid, {})
-                if old.get("checked"):
-                    years = old.get("min_years")
-                    entry["checked"] = True
+                if old.get("checked") == CHECK_VERSION:
+                    years, line = old.get("min_years"), old.get("experience", "")
+                    entry["checked"] = CHECK_VERSION
                 else:
                     text = describe(cfg, j)
-                    years = years_from_posting(text)
+                    years, line = posting_experience(text)
                     if text:
-                        entry["checked"] = True
+                        entry["checked"] = CHECK_VERSION
                     time.sleep(0.3)
                 if years is not None:
                     entry["min_years"] = years
+                    entry["experience"] = line
             pool.append(entry)
     # A company that errored today (rate limit, outage) keeps yesterday's roles instead of vanishing.
     pool = carry_forward(pool, load_json(DATA_DIR / "pool.json", {}).get("jobs", []), errors)
@@ -663,11 +701,17 @@ def main():
                 seen[job_id] = first_seen
                 cache_key = f"{company_name}::{j['raw_id']}"
                 if cache_key not in known:
-                    known[cache_key] = j.get("description") or describe(all_configs_by_name[company_name], j)
+                    known[cache_key] = (j.get("description") or describe(all_configs_by_name[company_name], j))[:DESC_LIMIT]
+                years, line = j.get("min_years"), j.get("experience", "")
+                if not line:
+                    found, line = posting_experience(known[cache_key])
+                    years = found if years is None else years
                 results.append(
                     {
                         "id": job_id,
                         "description": known[cache_key],
+                        "min_years": years,
+                        "experience": line,
                         "company": company_name,
                         "title": j["title"],
                         "location": j["location"],
