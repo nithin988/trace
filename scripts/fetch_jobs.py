@@ -137,6 +137,16 @@ def required_line(text: str, years):
     return ""
 
 
+# Any employer's posting text: the first "N years ... experience" (or "experience ... N years") is
+# taken as the floor. A range like "0-2 years" or "1-3 years" counts its lower end, which is what
+# someone with that much experience needs to clear.
+_YEARS_NEAR_EXPERIENCE = re.compile(
+    r"(\d{1,2})\s*(?:\+|(?:-|\u2013|to)\s*\d{1,2}\+?)?\s*(?:\+\s*)?years?[^.\n]{0,60}?experience"
+    r"|experience[^.\n]{0,60}?(\d{1,2})\s*(?:\+|(?:-|\u2013|to)\s*\d{1,2}\+?)?\s*(?:\+\s*)?years?",
+    re.IGNORECASE,
+)
+_FRESHER_TEXT = re.compile(r"\b(freshers?|fresh\s*graduates?|new\s*grads?|no\s+(prior\s+)?(work\s+)?experience)\b", re.IGNORECASE)
+
 # Wordings that state a floor without the word "experience" beside them: "4+ years running production
 # databases", "2-4 years in backend work", "minimum of 3 years".
 _YEARS_PLAIN = re.compile(
