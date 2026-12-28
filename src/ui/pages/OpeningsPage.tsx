@@ -8,6 +8,7 @@ import { useStore } from "@/state/createStore";
 import { apiKeys, appliedStore, profileStore, resultsStore, settingsStore, trackStore } from "@/state/stores";
 import { statusOf, wasSent } from "@/domain/status";
 import { JobCard } from "@/ui/openings/JobCard";
+import { CompanyStrip } from "@/ui/openings/CompanyStrip";
 import { requestRun } from "@/ui/openings/runRequest";
 import { mergeOpenings, searchActive } from "@/domain/search";
 import { DEFAULT_SEARCH } from "@/domain/starter";
@@ -36,15 +37,15 @@ export function OpeningsPage() {
 
   const jobs = useMemo(() => mergeOpenings(feed?.jobs ?? [], pool?.jobs ?? [], search), [feed, pool, search]);
   const [shown, setShown] = useState(PAGE);
-  const companies = useMemo(() => [...new Set(jobs.map((j) => j.company))].sort(), [jobs]);
   const status = (j: Job) => statusOf(applied[j.id], tracks[j.id]);
   const hidden = jobs.filter((j) => status(j) === "skip").length;
-  const list = jobs.filter((j) => {
-    if (company && j.company !== company) return false;
+  const inView = jobs.filter((j) => {
     if (q && !`${j.title} ${j.company}`.toLowerCase().includes(q.toLowerCase())) return false;
     const s = status(j);
     return tab === "applied" ? wasSent(s) : tab === "hidden" ? s === "skip" : s === "todo" && (tab !== "new" || j.is_new);
   });
+  const list = company ? inView.filter((j) => j.company === company) : inView;
+  const pick = (c: string) => { setCompany(c); setShown(PAGE); };
   const skipped = (pool?.errors ?? feed?.errors ?? []).map((e) => e.split(":")[0]!.trim()).filter(Boolean);
   const tailoredCount = Object.keys(results).filter((k) => !k.startsWith("ext:")).length;
   const gen = feed ? new Date(feed.generated_at) : null;
@@ -84,14 +85,13 @@ export function OpeningsPage() {
       </div>
       <div className="tools">
         <input className="field" type="search" placeholder="Search role or company" aria-label="Search" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select className="field" aria-label="Company" style={{ flex: "none", width: "auto" }} value={company} onChange={(e) => setCompany(e.target.value)}>
-          <option value="">All companies</option>{companies.map((c) => <option key={c}>{c}</option>)}
-        </select>
         <Segmented<Tab> label="Show" value={tab} onChange={setTab} options={[{ value: "open", label: "To apply" }, { value: "new", label: "New" }, { value: "applied", label: "Applied" }, ...(hidden || tab === "hidden" ? [{ value: "hidden" as const, label: "Hidden" }] : [])]} />
         <button className="btn sm" onClick={() => refresh().then(() => toast("Up to date."))}>Refresh</button>
         {stale.length > 0 && <button className="btn sm" disabled={!!batch} onClick={() => runBatch(true, true)} title="These resumes were written by an older version of trace">{batch ? `Updating ${batch.done + 1} of ${batch.total}` : `Update ${stale.length} older ${stale.length === 1 ? "resume" : "resumes"}`}</button>}
         {todo.length > 0 && <button className="btn sm primary" disabled={!!batch} onClick={() => runBatch(true)}>{batch ? `Tailoring ${batch.done + 1} of ${batch.total}` : `Tailor ${Math.min(todo.length, 12)} new`}</button>}
       </div>
+
+      <CompanyStrip jobs={inView} selected={company} onSelect={pick} />
 
       {error ? <Empty>{error}</Empty>
         : loading && !feed ? <TraceLoader label="Loading openings" />

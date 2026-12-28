@@ -391,6 +391,15 @@ input.field,select.field{height:42px;padding-top:0;padding-bottom:0}
 .chip.none{background:var(--red-bg);color:var(--red)}
 .warnline{display:flex;gap:6px;align-items:center;margin-top:6px;color:var(--amber)}
 
+/* ---- company strip ---- */
+.companies{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.co{display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer}
+.co b{font-weight:700;color:var(--muted)}
+.co em{font-style:normal;font-size:12px;padding:3px 6px;border-radius:999px;background:var(--green-bg);color:var(--green)}
+.co[aria-pressed="true"]{border-color:var(--ink);background:var(--fill)}
+.co.more{color:var(--link);border-style:dashed}
+@media(max-width:560px){.companies{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.co{flex:none;min-height:40px}}
+
 /* ---- opening cards ---- */
 .cards{display:grid;gap:12px}
 .jobcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:16px;display:grid;gap:10px;min-width:0}
