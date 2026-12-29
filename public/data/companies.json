@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:57:18.152538+00:00",
+  "generated_at": "2026-12-29T12:04:25.079865+00:00",
   "tracked": [
     {
       "name": "Affirm",
@@ -106,6 +106,10 @@
       "url": "https://job-boards.greenhouse.io/gusto"
     },
     {
+      "name": "HPE",
+      "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe"
+    },
+    {
       "name": "HackerRank",
       "url": "https://job-boards.greenhouse.io/hackerrank"
     },
@@ -142,6 +146,10 @@
       "url": "https://jobs.lever.co/meesho"
     },
     {
+      "name": "Micron",
+      "url": "https://micron.wd1.myworkdayjobs.com/External"
+    },
+    {
       "name": "Mindtickle",
       "url": "https://jobs.lever.co/mindtickle"
     },
@@ -158,6 +166,10 @@
       "url": "https://job-boards.greenhouse.io/newrelic"
     },
     {
+      "name": "Nvidia",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
+    },
+    {
       "name": "Okta",
       "url": "https://job-boards.greenhouse.io/okta"
     },
@@ -172,6 +184,10 @@
     {
       "name": "Palantir",
       "url": "https://jobs.lever.co/palantir"
+    },
+    {
+      "name": "PayPal",
+      "url": "https://paypal.wd1.myworkdayjobs.com/jobs"
     },
     {
       "name": "Paytm",
@@ -230,6 +246,10 @@
       "url": "https://job-boards.greenhouse.io/sumologic"
     },
     {
+      "name": "Target",
+      "url": "https://target.wd5.myworkdayjobs.com/targetcareers"
+    },
+    {
       "name": "Toast",
       "url": "https://job-boards.greenhouse.io/toast"
     },
@@ -240,6 +260,10 @@
     {
       "name": "Vercel",
       "url": "https://job-boards.greenhouse.io/vercel"
+    },
+    {
+      "name": "Wells Fargo",
+      "url": "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs"
     },
     {
       "name": "Zeta",
@@ -292,10 +316,6 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results?target_level=EARLY&location=India"
     },
     {
-      "name": "HPE",
-      "url": "https://www.google.com/search?q=HPE%20careers%20software%20engineer%20India"
-    },
-    {
       "name": "Intel",
       "url": "https://www.google.com/search?q=Intel%20careers%20software%20engineer%20India"
     },
@@ -312,20 +332,8 @@
       "url": "https://www.google.com/search?q=Mastercard%20careers%20software%20engineer%20India"
     },
     {
-      "name": "Micron",
-      "url": "https://www.google.com/search?q=Micron%20careers%20software%20engineer%20India"
-    },
-    {
       "name": "Microsoft",
       "url": "https://jobs.careers.microsoft.com/global/en/search?q=Software%20Engineer&lc=India"
-    },
-    {
-      "name": "Nvidia",
-      "url": "https://www.google.com/search?q=Nvidia%20careers%20software%20engineer%20India"
-    },
-    {
-      "name": "PayPal",
-      "url": "https://www.google.com/search?q=PayPal%20careers%20software%20engineer%20India"
     },
     {
       "name": "PhonePe",
@@ -352,20 +360,12 @@
       "url": "https://careers.swiggy.com/#/jobs"
     },
     {
-      "name": "Target",
-      "url": "https://www.google.com/search?q=Target%20careers%20software%20engineer%20India"
-    },
-    {
       "name": "Uber",
       "url": "https://www.uber.com/us/en/careers/list/?location=IND&query=Software%20Engineer"
     },
     {
       "name": "Visa",
       "url": "https://www.google.com/search?q=Visa%20careers%20software%20engineer%20India"
-    },
-    {
-      "name": "Wells Fargo",
-      "url": "https://www.google.com/search?q=Wells%20Fargo%20careers%20software%20engineer%20India"
     }
   ]
 }
