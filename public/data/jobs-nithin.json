@@ -1,20 +1,22 @@
 {
   "profile": "nithin",
   "label": "Nithin \u2014 SDE 1 (entry level, ~1 YOE)",
-  "generated_at": "2026-12-30T11:47:14.419938+00:00",
-  "total": 15,
+  "generated_at": "2026-12-31T12:03:38.084433+00:00",
+  "total": 14,
   "new_today": 0,
   "errors": [
     "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
+    "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs",
     "Adobe: 429 Client Error: Too Many Requests for url: https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/jobs",
     "Cisco: 429 Client Error: Too Many Requests for url: https://cisco.wd5.myworkdayjobs.com/wday/cxs/cisco/Cisco_Careers/jobs",
     "Visa: 429 Client Error: Too Many Requests for url: https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/jobs",
     "PayPal: 429 Client Error: Too Many Requests for url: https://paypal.wd1.myworkdayjobs.com/wday/cxs/paypal/jobs/jobs",
-    "HPE: 429 Client Error: Too Many Requests for url: https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/Jobsathpe/jobs",
-    "Micron: 429 Client Error: Too Many Requests for url: https://micron.wd1.myworkdayjobs.com/wday/cxs/micron/External/jobs",
+    "Intel: 429 Client Error: Too Many Requests for url: https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/jobs",
+    "Cadence: 429 Client Error: Too Many Requests for url: https://cadence.wd1.myworkdayjobs.com/wday/cxs/cadence/External_Careers/jobs",
     "Deutsche Bank: 429 Client Error: Too Many Requests for url: https://db.wd3.myworkdayjobs.com/wday/cxs/db/DBWebsite/jobs",
     "LSEG: 429 Client Error: Too Many Requests for url: https://lseg.wd3.myworkdayjobs.com/wday/cxs/lseg/Careers/jobs",
     "Target: 429 Client Error: Too Many Requests for url: https://target.wd5.myworkdayjobs.com/wday/cxs/target/targetcareers/jobs",
+    "Wells Fargo: 429 Client Error: Too Many Requests for url: https://wf.wd1.myworkdayjobs.com/wday/cxs/wf/WellsFargoJobs/jobs",
     "Equinix: 429 Client Error: Too Many Requests for url: https://equinix.wd1.myworkdayjobs.com/wday/cxs/equinix/External/jobs",
     "Accenture: 429 Client Error: Too Many Requests for url: https://accenture.wd103.myworkdayjobs.com/wday/cxs/accenture/AccentureCareers/jobs"
   ],
@@ -185,18 +187,6 @@
       "location": "Bengaluru, Karnataka, India",
       "url": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/189478",
       "first_seen": "2026-12-23",
-      "is_new": false
-    },
-    {
-      "id": "nithin::Oracle::354416",
-      "description": "Learns to adhere to all phases of the application software development lifecycle. Assists with creating and reviewing code for application features and enhancements following design specifications, and develops documents to clarify application design and code. Conducts debugging and troubleshooting to identify and fix simple application issues. Develops fixes for identified issues. Troubleshoots and resolves basic issues related to application programming interface (API) functionality, integration, and service-to-service interactions. Communicates with own team to understand customer use cases and align application solutions. May provide technical guidance and support to customers on application-related issues, with direct supervision. Follows detailed guidance from team related to application development practices, secure coding standards, and code quality. Supports basic periodic maintenance and testing operations for application systems that require upgrading or patching (e.g., for critical vulnerabilities).\n\n Key Responsibilities \n Application Software Development: \n\n - Implements small, well-scoped code changes within an application following design and coding standards.\n\n - Assists in triaging low-risk production issues; escalates appropriately.\n\n - Executes basic troubleshooting guided by runbooks for Oracle app services and simple integrations.\n\n - Participates in QA handoffs; updates unit tests for small features.\n\n - Follows existing software architecture patterns when writing code.\n\n - Translates clear requirements into basic, maintainable components.\n\n - Uses existing APIs; documents simple dependencies.\n\n - Joins customer requirement reviews as an observer; captures notes.\n\n - Incorporates feedback from tickets/maintainers to refine tasks.\n\n - Collaborates within the immediate team; seeks mentorship.\n\n Software Development and Coding - Design, Testing, and Optimization: \n\n - Implements simple software solutions, with supervision.\n\n - Learns to adhere to all phases of the software development lifecycle.\n\n - Assists with creating and reviewing code for new software features and enhancements following design specifications and develops documents to clarify software design and code.\n\n - Conducts debugging and troubleshooting to identify and fix simple software issues.\n\n - Develops fixes for identified issues.\n\n - Assists with implementing software testing (e.g., functional testing) and quality assurance processes.\n\n - Conducts or follows software error logging, monitoring, and observability for effective debugging, following detailed instructions.\n\n - May support the implementation of performance profiling and optimization of coding, within a defined scope.\n\n - Troubleshoots and resolves basic issues related to application programming interface (API) functionality and integration.\n\n - Assists with implementing API versioning, lifecycle, and interoperability strategies.\n\n Issue/Defect Collaboration - Software Products Support: \n\n - Communicates with own team to understand customer issues and align solutions.\n\n - May provide technical guidance and support to customers regarding customer-reported issues, with direct supervision.\n\n - Learns to identify customers' interests and may suggest product enhancements based on feedback.\n\n - Assists team to ensure customer satisfaction through timely resolution of issues and effective communication.\n\n - Acquires basic knowledge of customer issue and/or defect handling and training processes.\n\n - Collaborates with experienced colleagues to investigate and troubleshoot product maintenance issues to ensure customer agreement on short- and long-term solutions.\n\n Practices and Standards Compliance - Security and Compliance: \n\n - Follows detailed guidance from team related to development practices and coding standards.\n\n - Receives instruction to ensure code quality and adherence to broad acceptance criteria during development.\n\n - Learns about industry best practices and how to apply them to software development processes.\n\n - Acquires knowledge about secure coding practices to prevent security vulnerabilities.\n\n Development Operations - System Maintenance: \n\n - Supports basic periodic maintenance and testing operations for systems that require upgrading or patching (e.g., for critical vulnerabilities).\n\n - Acquires knowledge for driving improvements, ensuring automation, testing, and debugging of systems to ensure service/product availability, health, support, and reliability.\n\n Core Responsibilities \n Planning & Execution: \n\n - Completes assigned tasks and monitors timelines to ensure timely completion of work in accordance with project requirements, with supervision. Follows direction to prioritize work and adjust to shifts in resources or timelines.\n\n Collaboration & Partnership: \n\n - Collaborates with team members to better understand expectations and contribute to shared objectives. Builds basic understanding of business, stakeholder, and/or customer needs with guidance.\n\n Problem Solving: \n\n - Follows standard procedures to identify and escalate issues to senior team members. Collects and reviews basic data and/or information to troubleshoot common errors.\n\n Continuous Learning: \n\n - Builds knowledge and learns new skills and/or tools aligned with industry trends and best practices as directed. Incorporates feedback and participates in training to improve skills.\n\n Continuous Improvement: \n\n - Begins to identify ways to increase the efficiency and effectiveness of processes, protocols, and workflows with guidance.",
-      "min_years": null,
-      "experience": "",
-      "company": "Oracle",
-      "title": "Application Software Engineer 1",
-      "location": "India",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/354416",
-      "first_seen": "2026-12-28",
       "is_new": false
     }
   ]
