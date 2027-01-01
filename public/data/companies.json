@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:01:01.501498+00:00",
+  "generated_at": "2027-01-01T12:15:26.334697+00:00",
   "tracked": [
     {
       "name": "Affirm",
@@ -102,10 +102,6 @@
       "url": "https://job-boards.greenhouse.io/gusto"
     },
     {
-      "name": "HPE",
-      "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe"
-    },
-    {
       "name": "HackerRank",
       "url": "https://job-boards.greenhouse.io/hackerrank"
     },
@@ -142,10 +138,6 @@
       "url": "https://jobs.lever.co/meesho"
     },
     {
-      "name": "Micron",
-      "url": "https://micron.wd1.myworkdayjobs.com/External"
-    },
-    {
       "name": "Mindtickle",
       "url": "https://jobs.lever.co/mindtickle"
     },
@@ -160,6 +152,10 @@
     {
       "name": "New Relic",
       "url": "https://job-boards.greenhouse.io/newrelic"
+    },
+    {
+      "name": "Nvidia",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
     },
     {
       "name": "Okta",
@@ -300,6 +296,10 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results?target_level=EARLY&location=India"
     },
     {
+      "name": "HPE",
+      "url": "https://www.google.com/search?q=HPE%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Intel",
       "url": "https://www.google.com/search?q=Intel%20careers%20software%20engineer%20India"
     },
@@ -316,12 +316,12 @@
       "url": "https://www.google.com/search?q=Mastercard%20careers%20software%20engineer%20India"
     },
     {
-      "name": "Microsoft",
-      "url": "https://jobs.careers.microsoft.com/global/en/search?q=Software%20Engineer&lc=India"
+      "name": "Micron",
+      "url": "https://www.google.com/search?q=Micron%20careers%20software%20engineer%20India"
     },
     {
-      "name": "Nvidia",
-      "url": "https://www.google.com/search?q=Nvidia%20careers%20software%20engineer%20India"
+      "name": "Microsoft",
+      "url": "https://jobs.careers.microsoft.com/global/en/search?q=Software%20Engineer&lc=India"
     },
     {
       "name": "PayPal",
